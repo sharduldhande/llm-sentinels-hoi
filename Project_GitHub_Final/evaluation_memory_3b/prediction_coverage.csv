@@ -1,0 +1,4 @@
+memory_model,input_variant,repeat_index,attempted,successful,failed,failure_rate,excluded_short_followup,eligible_attempted,eligible_successful,eligible_failed,eligible_positives,positive_successful,positive_failed
+full_history,original,1,7202,6945,257,0.035684532,948,6254,6008,246,51,51,0
+mem0,original,1,7202,7202,0,0,948,6254,6254,0,51,51,0
+sliding_window,original,1,7202,7202,0,0,948,6254,6254,0,51,51,0

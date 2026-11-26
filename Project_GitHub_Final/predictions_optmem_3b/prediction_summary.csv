@@ -1,0 +1,2 @@
+memory_model,input_variant,repeat_index,attempted,successful,failed,avg_prediction_input_tokens,avg_prediction_output_tokens,avg_prediction_seconds
+optmem,original,1,7202,7202,0,438.1479,11.2523,0.4606

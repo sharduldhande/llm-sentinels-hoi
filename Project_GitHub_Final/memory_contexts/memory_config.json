@@ -1,0 +1,25 @@
+{
+  "models": [
+    "full_history",
+    "sliding_window"
+  ],
+  "variants": [
+    "original"
+  ],
+  "max_admissions": 0,
+  "window": 3,
+  "top_k": 3,
+  "ollama_url": "http://127.0.0.1:11434",
+  "llm_model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "embedding_dims": 768,
+  "mem0_infer": false,
+  "letta_url": "http://127.0.0.1:8283",
+  "letta_model": null,
+  "letta_embedding": null,
+  "core_bytes": 1200,
+  "wake_lines": 8,
+  "confirm_local_services": false,
+  "self_test": false,
+  "optmem_memo": null
+}

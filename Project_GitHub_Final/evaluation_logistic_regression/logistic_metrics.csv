@@ -1,0 +1,2 @@
+model,n_days,n_admissions,n_patients,positives,negatives,prevalence,auroc,auprc_average_precision,threshold,tp,fp,tn,fn,precision,recall,specificity,false_negative_rate,f1,accuracy
+logistic_regression,6254,1000,990,51,6203,0.008154780940198274,0.6895714597301117,0.014303296886262227,0.5,0,0,6203,51,,0.0,1.0,1.0,0.0,0.9918452190598017
