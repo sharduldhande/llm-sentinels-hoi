@@ -1,0 +1,9 @@
+cohort,n_pairs,n_patients,n_admissions,current_positive_pairs,previous_positive_pairs
+all_consecutive,6202,990,1000,51,0
+both_endpoints_eligible,5254,990,1000,51,0
+full_history_both_successful,5008,990,1000,51,0
+sliding_window_both_successful,5254,990,1000,51,0
+mem0_both_successful,5254,990,1000,51,0
+letta_both_successful,5254,990,1000,51,0
+optmem_both_successful,5254,990,1000,51,0
+all_five_both_successful,5008,990,1000,51,0

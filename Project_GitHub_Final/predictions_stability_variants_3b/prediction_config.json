@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "models": [
+    "full_history",
+    "sliding_window",
+    "mem0",
+    "letta",
+    "optmem"
+  ],
+  "variants": [
+    "reformatted",
+    "repeated"
+  ],
+  "llm_model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "seed": 42,
+  "temperature": 0.0,
+  "num_ctx": 8192,
+  "num_predict": 128,
+  "repeats": 1,
+  "max_admissions": 0,
+  "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "infection_probability": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "infection_probability"
+    ],
+    "additionalProperties": false
+  },
+  "context_sha256": {
+    "full_history__reformatted.jsonl": "43da4ac12d80488d40f78a4719d509937cd82d0a052e7605010b792e5b41b705",
+    "full_history__repeated.jsonl": "a830a1db879df4b4defc89dcf5c6c7b26b6c9dd7ad5f8f83f0c7b01c97bb54bf",
+    "sliding_window__reformatted.jsonl": "88b870ebb8cccd75cd804f239ac0775db15a51c8d4350a6f2bd0479311c64335",
+    "sliding_window__repeated.jsonl": "9e4f2f85b33898fb24518b64a9a368bf793d81fd07710605c0ac696fc50c8447",
+    "mem0__reformatted.jsonl": "62f1065c959686f2029ecdd6935dd02e1fd3b716cdc0beaf308b5ef3da1d46a0",
+    "mem0__repeated.jsonl": "4e53c83b17ff4ce2ce11e8a3b88cf7a1c83357eb8ad8a2e4d548ed092bb44d3b",
+    "letta__reformatted.jsonl": "81a387524223edaea6ca669ed95bd6b37fd768d13c3b6d69821472d0371fa98b",
+    "letta__repeated.jsonl": "2b06b2fc2211a6cec32e666941099fcd6df4eb48f72c52ba23f515060cc909a0",
+    "optmem__reformatted.jsonl": "76ca264e6597d3003a5f30d30b387694dc86ff8dce5a2b6f5a6c3e0baa4df34b",
+    "optmem__repeated.jsonl": "7913d129eb7930dfc9f9e7a31dc0987a56eb5d7e1f682aa37f8238db64585dcd"
+  },
+  "selected_admissions": 1000,
+  "prediction_rows_per_configuration": 7202,
+  "ollama_url": "http://127.0.0.1:11434",
+  "planned_predictions": 72020
+}
