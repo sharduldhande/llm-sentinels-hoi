@@ -1,0 +1,35 @@
+# Patient-level data must never be committed (PhysioNet DUA).
+*.parquet
+*.jsonl
+*.jsonl.*
+*.csv
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.db
+*.sqlite
+*.h5
+*.arrow
+*.partial
+data/
+outputs/
+checkpoints/
+predictions/
+prompts/
+runs/
+results/
+
+# Credentials
+.env
+*.json.key
+sa.json
+*_token
+*.pem
+
+# Tooling
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
