@@ -124,20 +124,17 @@ All commands run from `memory_study/`.
    bash scripts/score_model.sh models/medgemma2-e4b.env
    ```
    Each run's aggregate tables are written to `runs/<run>/results/`.
-5. **Whole-cohort tabular comparison** (CPU, after step 4's 8B run): `python analysis/tabular_inputs.py`
+5. **Whole-cohort baselines** (CPU): `python analysis/whole_cohort_baselines.py` trains logistic
+   regression and XGBoost out-of-fold on all 128,209 cohort days and writes their scores for the
+   sampled days to `runs/v2-baselines/`; `python analysis/whole_cohort_baselines_primary.py` repeats
+   the check on primary days only. The per-model evaluations in `analysis/eval_*.py` compare against
+   these scores.
+6. **Whole-cohort tabular comparison** (CPU, after step 4's 8B run): `python analysis/tabular_inputs.py`
    builds the whole-cohort features and folds and the XGBoost scores under `runs/v2-tabular-compare/`;
    then `python -m memstudy.tabular_gpu` adds Nori and TabPFN (one GPU).
-6. **Further analyses** (CPU): `python -m memstudy.evaluate_sensitivity`, `python -m memstudy.report_tables`,
+7. **Further analyses** (CPU): `python -m memstudy.evaluate_sensitivity`, `python -m memstudy.report_tables`,
    `memstudy.length_control.length_control(rows, scores)` (a function), and the scripts in
    `analysis/` (run from `memory_study/`).
-
-### Known gap
-
-`analysis/eval_mg2e4b.py`, `eval_mg2_26b.py` and `eval_nemotron.py` compare each model with the
-whole-cohort logistic regression and XGBoost scores in `runs/v2-baselines/scores/baselines/`. The
-script that produced those scores is not in this repository. Its XGBoost half is reproduced exactly
-by `analysis/tabular_inputs.py` (same features, folds and settings; identical scores on every
-sampled row); its logistic regression half is not.
 
 ## Tested with
 
