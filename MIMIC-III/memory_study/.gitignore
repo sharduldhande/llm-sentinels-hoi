@@ -1,0 +1,24 @@
+# Patient-level data must never be committed (PhysioNet DUA).
+# Only code, SQL, the plan and aggregate tables in results/ belong here.
+*.jsonl
+*.jsonl.*
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.db
+*.sqlite
+*.h5
+*.arrow
+data/
+outputs/
+checkpoints/
+predictions/
+prompts/
+*.partial
+.env
+__pycache__/
+.pytest_cache/
+*.ipynb_checkpoints
