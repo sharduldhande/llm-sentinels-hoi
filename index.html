@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CSE 8803 EPI research project on reliable and efficient hospital-onset infection surveillance with large language models.">
+<title>Hospital-Onset Infection Surveillance | CSE 8803 EPI</title>
+<style>
+:root{--navy:#14243b;--gold:#b3a369;--ink:#263447;--muted:#526175;--line:#dbe2e8;--paper:#fff;--bg:#f5f7fa}*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}.wrap{max-width:1000px;margin:auto;padding:0 26px}header{background:var(--navy);color:white;border-top:6px solid var(--gold);padding:55px 0 48px}.eyebrow{font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#e4d6a7;margin:0 0 18px}h1{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.12;letter-spacing:-.035em;max-width:850px;margin:0 0 14px}.subtitle{font-size:clamp(1.02rem,2.1vw,1.28rem);color:#dce4ee;margin:0 0 20px}.affil{color:#c4d0e1;margin:0;font-size:.95rem}.authors{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}.author{display:flex;align-items:center;gap:10px;font-weight:650}.avatar{width:42px;height:42px;background:#33465f;border:1px solid #8593a8;border-radius:50%;display:grid;place-items:center;font-size:.8rem;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}main{padding:30px 0 46px}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:25px 28px;margin-bottom:18px}h2{font-size:1.38rem;letter-spacing:-.02em;color:var(--navy);margin:0 0 12px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.downloads{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:white;border-radius:7px;text-decoration:none;padding:12px 16px;font-weight:650}.button.secondary{background:white;border:1px solid #8796a8;color:var(--navy)}.button:hover,.button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.caption{font-size:.9rem;color:var(--muted);margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.metric{background:#f4f6f8;border:1px solid var(--line);border-radius:8px;padding:15px}.metric strong{font-size:1.65rem;display:block;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums}.metric span{font-size:.84rem;color:var(--muted);display:block;margin-top:7px}.result{border-left:3px solid var(--gold);padding-left:14px;margin:18px 0}.result h3{margin:0 0 4px;font-size:1.05rem;color:var(--navy)}.result p{margin:0}footer{padding:0 0 36px;font-size:.85rem;color:var(--muted)}@media(max-width:620px){.wrap{padding:0 16px}header{padding:36px 0}section{padding:20px}.metrics{grid-template-columns:1fr}.downloads{flex-direction:column}.button{justify-content:center}} 
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Georgia Institute of Technology · CSE 8803 EPI · Fall 2026</p>
+<h1>Can LLMs Support Reliable and Efficient Hospital-Onset Infection Surveillance?</h1>
+<p class="subtitle">Self-Consistency and Memory Efficiency over Long Patient Contexts</p>
+<div class="authors">
+<!-- Optional: replace the initials inside each avatar with <img src="shardul.jpg" alt="Shardul Dhande"> and <img src="ji-hong.jpg" alt="Ji Hong Cha">, respectively, after uploading the portraits. -->
+<div class="author"><span class="avatar" aria-hidden="true">SD</span>Shardul Dhande</div>
+<div class="author"><span class="avatar" aria-hidden="true">JC</span>Ji Hong Cha</div>
+</div>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="materials"><h2 id="materials">Project materials</h2><div class="downloads">
+<a class="button" href="paper.pdf">Research paper — current draft (PDF) <span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="software.tar.gz" download>Software archive (.tar.gz) <span aria-hidden="true">↓</span></a>
+<!-- Optional: upload poster.pdf and uncomment the next line. -->
+<!-- <a class="button secondary" href="poster.pdf">Research poster (PDF) ↗</a> -->
+<!-- Optional: add a link to the public, reviewed software repository. -->
+</div><p class="caption">Current combined manuscript (December 7, 2026). The paper may be updated following joint review.</p></section>
+<section><h2>Project overview</h2>
+<p>Hospital-onset infections are a major surveillance challenge because clinical information accumulates over time and early signals can be difficult to identify. This project examines whether large language models (LLMs) can support infection surveillance while making efficient use of longitudinal patient histories.</p>
+<p>Using separate retrospective experiments on MIMIC-III and MIMIC-IV, we investigate predictive performance, memory efficiency, and prediction consistency. In the MIMIC-IV experiment, we evaluate next-24-hour infection prediction with Llama 3.2 3B and Gemma 4 31B under five memory strategies: Full History, Sliding Window, Mem0, Letta, and OptMem. Conventional predictive models provide comparison baselines.</p>
+</section>
+<section><h2>Key results</h2>
+<div class="metrics"><div class="metric"><strong>6,008</strong><span>Matched patient-days (MIMIC-IV)</span></div><div class="metric"><strong>45–46%</strong><span>Token savings with Sliding Window</span></div><div class="metric"><strong>0.700</strong><span>CatBoost AUROC (MIMIC-IV)</span></div></div>
+<div class="result"><h3>Predictive effectiveness</h3><p>Conventional predictive models remained competitive. On the outcome-enriched MIMIC-III evaluation set (445 patient-days, 82 positive days), TabPFN-3.5 trained on the full cohort achieved an AUROC of 0.762, compared with 0.668 for the strongest reported LLM-memory configuration. On 6,008 matched MIMIC-IV patient-days (51 positive days), CatBoost achieved the highest observed AUROC of 0.700, while Random Forest achieved the highest average precision of 0.0243 among the 16 primary predictors.</p></div>
+<div class="result"><h3>Memory efficiency and consistency</h3><p>Sliding Window reduced total accounted LLM tokens by 45.1–46.4% relative to Full History. The effect on discrimination was model-dependent: it improved Llama performance relative to Full History but reduced Gemma performance. Reformatting and duplicating equivalent observations increased score variability beyond identical-input reruns in all ten tested LLM-memory configurations. Across 5,008 consecutive-day pairs, smaller score changes did not necessarily indicate better discrimination. This highlights the need to evaluate efficiency together with predictive reliability.</p></div>
+<div class="result"><h3>Interpretation</h3><p>The experiments identify trade-offs between prediction quality and computational efficiency. The results motivate further investigation of LLM-assisted surveillance rather than establishing that LLMs are ready for clinical deployment.</p></div>
+<p class="caption">The MIMIC-III and MIMIC-IV experiments use distinct cohorts and evaluation settings; their results should not be interpreted as a pooled, head-to-head comparison.</p>
+</section>
+<section><h2>Data and reproducibility</h2><p>The software archive is intended to provide the implementation and supporting documentation for reproducing the experiments. Access to MIMIC data is governed by PhysioNet credentialing and data-use requirements; the restricted patient-level data are not distributed with this project.</p></section>
+</main>
+<footer class="wrap">Course research project · CSE 8803 EPI · Georgia Institute of Technology · Fall 2026</footer>
+</body>
+</html>
