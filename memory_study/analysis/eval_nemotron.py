@@ -35,7 +35,7 @@ for arm, run in arms.items():
 keys = set(map(tuple, data["off"][1].loc[data["off"][1]["condition"] == "no_memory", ROW].to_numpy()))
 print("rows in the no-memory set:", len(keys))
 pick = lambda df: df[[(h, d) in keys for h, d in zip(df["hadm_id"], df["day_index"])]]
-base = pick(Store(f"{B}/runs/s0-llama31-8b-v2").read_parquet("scores/baselines"))
+base = pick(Store(f"{B}/runs/v2-baselines").read_parquet("scores/baselines"))  # whole-cohort LR/XGBoost, see README
 drows = pick(days)
 
 for arm in ("on", "off"):

@@ -21,7 +21,7 @@ print("E4B scores:", n_raw, "rows,", n_raw - len(mg), "duplicates dropped; confi
 keys = set(map(tuple, mg.loc[mg["condition"] == "no_memory", ROW].to_numpy()))
 print("rows in the no-memory set:", len(keys))
 pick = lambda df: df[[(h, d) in keys for h, d in zip(df["hadm_id"], df["day_index"])]]
-base = pick(Store(f"{B}/runs/s0-llama31-8b-v2").read_parquet("scores/baselines"))
+base = pick(Store(f"{B}/runs/v2-baselines").read_parquet("scores/baselines"))  # whole-cohort LR/XGBoost, see README
 drows = pick(days)
 REFS = [("no_memory", "both", -1)] + [("recent_window", "both", b) for b in (1000, 4000, 16000)]
 if (mg["condition"] == "full_history").any():

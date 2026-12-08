@@ -111,7 +111,7 @@ All commands run from `memory_study/`.
    |---|---|
    | `ms_v2_sample_adm`, `ms_v2_days`, `ms_v2_events`, `ms_v2_notes` | `data/v2/ms_sample_adm`, `ms_days`, `ms_events`, `ms_notes` |
    | `ms_v2_sens_flags` | `data/v2_sens/ms_sens_flags` |
-   | `ms_v2_clin_scores` | `data/v2_full/ms_v2_clin_scores` |
+   | `ms_v2_full_adm`, `ms_v2_full_events`, `ms_v2_ablation_days`, `ms_v2_ablation_cx72h`, `ms_v2_clin_scores` | `data/v2_full/` (same names) |
 
    For example: `bq extract --destination_format=PARQUET epi_project.ms_v2_days "gs://<your bucket>/v2/ms_days/part-*.parquet"`,
    then `gcloud storage cp -r gs://<your bucket>/v2/ms_days data/v2/`.
@@ -124,17 +124,20 @@ All commands run from `memory_study/`.
    bash scripts/score_model.sh models/medgemma2-e4b.env
    ```
    Each run's aggregate tables are written to `runs/<run>/results/`.
-5. **Further analyses** (CPU): `python -m memstudy.evaluate_sensitivity`, `python -m memstudy.report_tables`,
+5. **Whole-cohort tabular comparison** (CPU, after step 4's 8B run): `python analysis/tabular_inputs.py`
+   builds the whole-cohort features and folds and the XGBoost scores under `runs/v2-tabular-compare/`;
+   then `python -m memstudy.tabular_gpu` adds Nori and TabPFN (one GPU).
+6. **Further analyses** (CPU): `python -m memstudy.evaluate_sensitivity`, `python -m memstudy.report_tables`,
    `memstudy.length_control.length_control(rows, scores)` (a function), and the scripts in
    `analysis/` (run from `memory_study/`).
 
 ### Known gap
 
-The whole-cohort tabular comparison (`memstudy/tabular_gpu.py` and the clinical-score, device-rule
-and alert-rate scripts in `analysis/`) reads inputs under `runs/v2-tabular-compare/inputs/`
-(`features_full.parquet` with folds, `small_rows.parquet`, `feature_sets.json`) and the whole-cohort
-XGBoost scores under `runs/v2-tabular-compare/scores/`. The step that wrote them is not in this
-repository. Its feature builder and folds are `memstudy/full_features.py`.
+`analysis/eval_mg2e4b.py`, `eval_mg2_26b.py` and `eval_nemotron.py` compare each model with the
+whole-cohort logistic regression and XGBoost scores in `runs/v2-baselines/scores/baselines/`. The
+script that produced those scores is not in this repository. Its XGBoost half is reproduced exactly
+by `analysis/tabular_inputs.py` (same features, folds and settings; identical scores on every
+sampled row); its logistic regression half is not.
 
 ## Tested with
 
