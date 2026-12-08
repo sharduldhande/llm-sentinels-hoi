@@ -1,3 +1,0 @@
-memory_model,input_variant,repeat_index,matched_days,auroc_difference_vs_full,auprc_difference_vs_full,input_token_reduction_pct,prediction_time_reduction_pct,total_llm_token_reduction_pct
-full_history,original,1,6008,0,0,0,0,0
-sliding_window,original,1,6008,0.03724404,0.0018990294,45.985613,-10.087069,45.055284

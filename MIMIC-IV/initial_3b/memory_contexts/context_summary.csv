@@ -1,3 +1,0 @@
-memory_model,input_variant,admissions,prediction_rows,avg_context_chars
-full_history,original,1000,7202,1581.28
-sliding_window,original,1000,7202,525.81

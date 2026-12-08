@@ -14,11 +14,10 @@ It was carried out on two databases, each in its own folder with its own README.
 
 ```
 README.md      this file: overview, layout, shared label SQL
-docs/          project webpage (index.html) and the final report (paper.pdf)
+docs/          project webpage (index.html), final report (paper.pdf) and poster (poster.pdf)
 sql/           shared HOI label scripts for MIMIC-IV and MIMIC-III (BigQuery)
 MIMIC-IV/      Ji Hong Cha's study
   final/         Llama 3.2 3B + Gemma 4 31B, memory configs, stability, baselines (results in the paper)
-  initial_3b/    earlier Llama 3.2 3B-only release, superseded by final/
 MIMIC-III/     Shardul Dhande's study
   memory_study/  memory under fixed token budgets (Llama 3.1 8B/70B, MedGemma, Nemotron),
                  Mem0, Letta and cognee, whole-cohort tabular baselines, tests

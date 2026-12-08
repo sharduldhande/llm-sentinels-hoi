@@ -1,3 +1,0 @@
-clinical_variant,eligible_days,eligible_positives,scored_days,scored_positives,scored_negatives,scored_admissions,scored_patients,coverage,positive_coverage,prevalence,auroc,auprc_average_precision
-latest_available,6254,51,4897,49,4848,850,840,0.7830188679245284,0.9607843137254902,0.01000612619971411,0.5083265979659191,0.011286450154290294
-same_interval_only,6254,51,4010,40,3970,847,837,0.641189638631276,0.7843137254901961,0.00997506234413965,0.5126039042821159,0.011781510861473464

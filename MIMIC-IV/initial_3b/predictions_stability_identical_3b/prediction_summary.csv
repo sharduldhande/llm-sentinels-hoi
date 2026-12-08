@@ -1,6 +1,0 @@
-memory_model,input_variant,repeat_index,attempted,successful,failed,avg_prediction_input_tokens,avg_prediction_output_tokens,avg_prediction_seconds
-full_history,original,2,7202,6945,257,533.496,11.2586,0.4786
-sliding_window,original,2,7202,7202,0,292.3216,11.122,0.4125
-mem0,original,2,7202,7202,0,331.6215,11.1452,0.4469
-letta,original,2,7202,7202,0,421.8652,11.264,0.5742
-optmem,original,2,7202,7202,0,438.1479,11.2338,0.536
