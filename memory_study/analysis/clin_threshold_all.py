@@ -1,4 +1,4 @@
-"""SOFA (and NEWS) as an alert rule "score >= t" against XGBoost, whole cohort, primary days. Colab CPU.
+"""SOFA (and NEWS) as an alert rule "score >= t" against XGBoost, whole cohort, primary days. CPU only.
 Aggregates only.
 
 Threshold chosen without looking at the test days: for each of the 5 patient-grouped folds, t is the
@@ -8,16 +8,13 @@ to the held-out fold. XGBoost (whole-cohort out-of-fold scores, history features
 in each held-out fold, which is the like-for-like comparison. Days without the score never alert.
 Intervals: 500 patient-cluster bootstrap draws.
 """
-import os, sys, subprocess, shutil
-shutil.rmtree("/content/code", ignore_errors=True); os.makedirs("/content/code")
-subprocess.run(["tar", "xzf", "/content/code.tgz", "-C", "/content/code"], check=True)
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/content/sa.json"
-sys.path.insert(0, "/content/code")
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # memory_study/
 import numpy as np, pandas as pd
 from memstudy.storage import Store
 from memstudy.evaluate import weighted_auroc
 
-B = "gs://YOUR-BUCKET"
+B = os.environ.get("EPI_ROOT", ".")  # folder holding data/ and runs/ (run from memory_study/)
 out = Store(f"{B}/runs/v2-tabular-compare")
 ROW = ["hadm_id", "day_index"]
 f = out.read_parquet("inputs/features_full.parquet")[ROW + ["subject_id", "y_v2", "fold", "cx_72h"]]

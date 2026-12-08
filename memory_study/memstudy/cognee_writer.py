@@ -1,6 +1,6 @@
 """Phase A memory writer for Cognee (``cognee==1.6.11``).
 
-Runs on a pod alongside a local vLLM OpenAI-compatible server (``http://localhost:8000/v1``).
+Runs on the GPU machine alongside a local vLLM OpenAI-compatible server (``http://localhost:8000/v1``).
 For each selected admission (200 cases + 200 non-cases from Stage 0 via
 :func:`memstudy.memory_io.select_memory_admissions`), ingests rendered hospital days ``1..d-1``
 incrementally via ``cognee.add`` + ``cognee.cognify`` (``summary_method="from_extraction"``,
@@ -1145,7 +1145,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-day-chars", type=int, default=24_000)
     p.add_argument("--shard", default=None,
                    help="i/k: write only the selected admissions at list positions with index %% k == i, "
-                        "so k pods can share one run; status goes to status-shard-i-of-k.json and the "
+                        "so k GPUs can share one run; status goes to status-shard-i-of-k.json and the "
                         "whole-run checks are left to a final unsharded pass")
     p.add_argument("--max-query-chars", type=int, default=4_000)
     p.add_argument("--timeout", type=float, default=600.0)
@@ -1194,7 +1194,7 @@ def run(
     }
 
     # A shard owns the admissions at positions i, i + k, ... of the selected list. The list is the
-    # same on every pod (hash-ranked, no randomness), so shards never overlap and together cover
+    # same on every GPU (hash-ranked, no randomness), so shards never overlap and together cover
     # every selected admission.
     shard_i, shard_k = parse_shard(args.shard)
     mine = [h for pos, h in enumerate(selected_hadms) if pos % shard_k == shard_i]

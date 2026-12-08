@@ -1,6 +1,6 @@
 """Phase A memory writer for Mem0 (mem0ai==2.2.1).
 
-Runs on a pod alongside a local vLLM OpenAI-compatible server (``http://localhost:8000/v1``).
+Runs on the GPU machine alongside a local vLLM OpenAI-compatible server (``http://localhost:8000/v1``).
 For each selected admission (200 cases + 200 non-cases from Stage 0 via
 :func:`memstudy.memory_io.select_memory_admissions`), feeds rendered hospital days ``1..d-1``
 into Mem0's own LLM fact extraction and update pipeline (``infer=True``), and BEFORE adding
@@ -19,8 +19,8 @@ Privacy & network rules:
 Example::
 
     python -m memstudy.mem0_writer \\
-        --data gs://YOUR-BUCKET/data/v2 \\
-        --out gs://YOUR-BUCKET/runs/s1-mem0-v2 \\
+        --data data/v2 \\
+        --out runs/s0-llama31-8b-v2 \\
         --base-url http://localhost:8000/v1 \\
         --model meta-llama/Llama-3.1-8B-Instruct \\
         --max-admissions 20
@@ -88,7 +88,7 @@ _MEM0_INIT_LOCK = threading.Lock()
 
 
 def validate_loopback_url(base_url: str) -> str:
-    """Ensure ``base_url`` targets localhost/loopback so patient text never leaves the pod."""
+    """Ensure ``base_url`` targets localhost/loopback so patient text never leaves the machine."""
     parsed = urlparse(base_url)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"base_url must use http or https, got {base_url!r}")

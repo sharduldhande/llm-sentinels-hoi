@@ -1,15 +1,20 @@
 #!/bin/bash
-# Installs and starts everything Letta needs on the pod, on loopback only. Run by pod_memory.sh
-# BEFORE any patient data is read (it downloads packages and source from the internet).
+# Installs and starts everything Letta needs, on loopback only. Run by write_memory.sh BEFORE any
+# patient data is read (it downloads packages and source from the internet). Needs root (apt and
+# the postgres service), e.g. inside a Docker container or with sudo.
 #
 #   Postgres + pgvector   database Letta 0.16.8 requires (no SQLite path any more)
-#   /opt/letta            its own environment; dependencies resolved as of Letta's release date,
+#   $LETTA_HOME/venv      its own environment; dependencies resolved as of Letta's release date,
 #                         because installing today pulls library versions that break the server
 #   Letta server          127.0.0.1:8283, model handle vllm/<served model> via VLLM_API_BASE
 #   embeddings endpoint   127.0.0.1:8001, same MiniLM model the other products use
 #
 # Needs: the vLLM server already healthy on 127.0.0.1:8000 (Letta lists its models at start).
 set -eu
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+LETTA_HOME=${LETTA_HOME:-/opt/letta}
+MEM_VENV=${MEM_VENV:-.venv-mem}; case "$MEM_VENV" in /*) ;; *) MEM_VENV=$ROOT/$MEM_VENV ;; esac
+LOGS=$ROOT/logs
 LETTA_VERSION=0.16.8
 RESOLVE_DATE=2026-05-20T00:00:00Z
 export DEBIAN_FRONTEND=noninteractive
@@ -30,13 +35,13 @@ su postgres -c "psql -d letta -c 'CREATE EXTENSION IF NOT EXISTS vector;'" > /de
 echo "postgres $PGV with pgvector ready"
 
 pip install -q uv > /dev/null 2>&1
-if [ ! -x /opt/letta/bin/letta ]; then
-  uv venv -q --python 3.12 /opt/letta
-  uv pip install -q --python /opt/letta/bin/python --exclude-newer "$RESOLVE_DATE" \
+if [ ! -x $LETTA_HOME/venv/bin/letta ]; then
+  uv venv -q --python 3.12 "$LETTA_HOME/venv"
+  uv pip install -q --python $LETTA_HOME/venv/bin/python --exclude-newer "$RESOLVE_DATE" \
     "letta[server,postgres]==$LETTA_VERSION" > /tmp/pip_letta.log 2>&1
 fi
-if [ ! -d /opt/letta_src ]; then
-  git clone -q --depth 1 --branch "$LETTA_VERSION" https://github.com/letta-ai/letta.git /opt/letta_src
+if [ ! -d "$LETTA_HOME/src" ]; then
+  git clone -q --depth 1 --branch "$LETTA_VERSION" https://github.com/letta-ai/letta.git "$LETTA_HOME/src"
 fi
 
 # No provider keys, no tracing; only the local vLLM provider is configured.
@@ -47,9 +52,9 @@ export VLLM_API_BASE=http://localhost:8000
 export LETTA_LLM_REQUEST_TIMEOUT_SECONDS=600
 # Set before the daemons start so they inherit them: no downloads, no telemetry.
 export HF_HUB_OFFLINE=1 POSTHOG_DISABLED=true DO_NOT_TRACK=1 OTEL_SDK_DISABLED=true
-(cd /opt/letta_src && /opt/letta/bin/alembic upgrade head > /tmp/alembic_letta.log 2>&1)
+(cd "$LETTA_HOME/src" && $LETTA_HOME/venv/bin/alembic upgrade head > /tmp/alembic_letta.log 2>&1)
 # exec inside the subshell: no leftover shell keeps the caller's output pipe open
-(cd /tmp && PATH=/opt/letta/bin:$PATH exec nohup /opt/letta/bin/letta server --host 127.0.0.1 --port 8283 > /workspace/letta_server.log 2>&1 < /dev/null) &
+(cd /tmp && PATH=$LETTA_HOME/venv/bin:$PATH exec nohup $LETTA_HOME/venv/bin/letta server --host 127.0.0.1 --port 8283 > $LOGS/letta_server.log 2>&1 < /dev/null) &
 for i in $(seq 1 90); do
   if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8283/v1/health/)" = "200" ]; then break; fi
   sleep 4
@@ -58,7 +63,7 @@ done
 echo "letta server healthy on 127.0.0.1:8283"
 
 # Embeddings endpoint (runs in the writer environment, which has sentence-transformers).
-(cd "$(dirname "$0")" && exec nohup /opt/mem/bin/python -m memstudy.embed_server --port 8001 > /workspace/embed_server.log 2>&1 < /dev/null) &
+(cd "$ROOT" && exec nohup "$MEM_VENV/bin/python" -m memstudy.embed_server --port 8001 > $LOGS/embed_server.log 2>&1 < /dev/null) &
 for i in $(seq 1 60); do
   if curl -sf -o /dev/null http://127.0.0.1:8001/health; then break; fi
   sleep 3

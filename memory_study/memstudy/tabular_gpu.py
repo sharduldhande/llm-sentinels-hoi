@@ -1,6 +1,6 @@
-"""Nori and TabPFN on the tabular comparison, one GPU (PACE). Prints aggregates only.
+"""Nori and TabPFN on the tabular comparison, one GPU. Prints aggregates only.
 
-Inputs (written by the Colab phase-A script, same features and folds as XGBoost):
+Inputs (same features and folds as the whole-cohort XGBoost; see the top-level README):
     runs/v2-tabular-compare/inputs/features_full.parquet   whole cohort, with ``fold`` (0-4)
     runs/v2-tabular-compare/inputs/small_rows.parquet      the 200 memory admissions, ``fold_small``
     runs/v2-tabular-compare/inputs/feature_sets.json       {"current": [...], "history": [...]}
@@ -22,7 +22,7 @@ Models
              0, probability of class 1, ignore_pretraining_limits=True in the whole regime. Needs
              TABPFN_TOKEN for the one-time weight download.
 
-Exit codes: 0 all requested work done, 3 stopped at --max-hours (resubmit), 1 setup or check failed.
+Exit codes: 0 all requested work done, 3 stopped at --max-hours (rerun to continue), 1 setup or check failed.
 """
 
 from __future__ import annotations
@@ -125,14 +125,14 @@ def synthetic_check(name: str) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bucket", default=os.environ.get("BUCKET", "gs://YOUR-BUCKET"))
+    ap.add_argument("--root", default=os.environ.get("EPI_ROOT", "."), help="folder holding runs/ (local or gs://)")
     ap.add_argument("--models", default="nori15,tabpfn35")
     ap.add_argument("--regimes", default="small,whole")
     ap.add_argument("--variants", default="current,history")
     ap.add_argument("--max-hours", type=float, default=2.5)
     args = ap.parse_args(argv)
     t0 = time.time()
-    store = Store(f"{args.bucket}/{ROOT}")
+    store = Store(f"{args.root}/{ROOT}")
     models = [m for m in args.models.split(",") if m]
     for m in models:
         if m not in MODELS:

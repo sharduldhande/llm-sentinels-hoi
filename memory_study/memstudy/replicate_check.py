@@ -7,7 +7,7 @@ as a low rank correlation or a large typical difference.
 
 Prints aggregates only. Exit code 0 = pass, 2 = fail, 3 = not enough shared rows.
 
-    python -m memstudy.replicate_check --new gs://.../runs/<new> --ref gs://.../runs/<old> \\
+    python -m memstudy.replicate_check --new runs/<new> --ref runs/<old> \\
         --config no_memory:both:-1
 """
 

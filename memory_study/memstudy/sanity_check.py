@@ -5,7 +5,7 @@ ways a new model or chat template usually goes wrong: the first answer token is 
 (low probability mass on the two words, many forced look-ups), scores are not finite, or every
 row gets the same score. Prints aggregates only. Exit code 0 = pass, 2 = fail, 3 = too few rows.
 
-    python -m memstudy.sanity_check --run gs://.../runs/<run> --config no_memory:both:-1
+    python -m memstudy.sanity_check --run runs/<run> --config no_memory:both:-1
 """
 
 from __future__ import annotations

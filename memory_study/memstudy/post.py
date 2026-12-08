@@ -4,7 +4,7 @@ Builds features, cross-fits the baselines, evaluates every scored configuration,
 the aggregate tables to ``<out>/results/``. Baseline scores are patient-level and go to
 ``<out>/scores/baselines/`` next to the LLM scores. Prints aggregates only.
 
-    python -m memstudy.post --data gs://.../data/v1 --out gs://.../runs/<run> --stage s0
+    python -m memstudy.post --data data/v2 --out runs/<run> --stage s0
 """
 
 from __future__ import annotations

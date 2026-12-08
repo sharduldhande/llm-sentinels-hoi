@@ -29,40 +29,55 @@ scored on the same rows, and every comparison is paired with a bootstrap CI.
 forbids sharing patient-level rows and sending them to hosted LLM APIs, so:
 
 - every SQL script either builds tables inside BigQuery or returns aggregates only;
-- models run on a self-hosted vLLM server on the GPU machine, with all endpoints on loopback;
-- patient-level tables, prompts and scores stay in BigQuery and a private GCS bucket;
-- `.gitignore` blocks Parquet, JSONL, pickles and the other formats such data would come in.
+- every model runs on the same machine through vLLM, and the memory products' servers listen on
+  127.0.0.1 only;
+- `.gitignore` blocks `data/`, `runs/`, Parquet, JSONL, CSV and the other formats such data would
+  come in.
 
-To run against real data, replace the `YOUR-BUCKET` placeholder with your own private bucket and
-`/path/to/epi` with your cluster folder.
+## Hardware
+
+One machine with one 80 GB GPU (H100 or A100 80 GB) runs everything except Nemotron 3.5 Super, which
+needs about 90 GB (an H100 NVL 94 GB or an H200). Llama 3.1 70B in 4-bit AWQ is about 40 GB of weights;
+by our estimate the longest full-history prompt (about 73K tokens) adds about 24 GB of attention
+cache, so it fits on one card. To split a model over several GPUs, set `TP=<n>` (tensor
+parallelism). Letta needs root on that machine for Postgres (see `scripts/letta_setup.sh`).
 
 ## Layout
 
 ```
-sql_cohort/                 HOI label tables and cohort summaries (MIMIC-III and MIMIC-IV)
+sql_cohort/                 HOI label tables and cohort summaries (MIMIC-III; MIMIC-IV labels)
 memory_study/
-  sql/                      extraction for the memory study: sample, notes, events, v2 labels
+  sql/                      extraction for the memory study: v2 labels, sample, notes, events,
+                            sensitivity flags, clinical scores
   SCHEMA.md                 the four extracted tables and the visibility rule
+  scripts/
+    run_all.sh              every model, one after another
+    run_llama8b.sh          Llama 3.1 8B: builds and saves all prompts, scores every condition,
+                            writes the memory products' memory, runs baselines and evaluation
+    score_model.sh          another model on the saved prompts: readout gate, then the grid
+    write_memory.sh         phase A for mem0 | letta | cognee (local vLLM server on loopback)
+    letta_setup.sh          Postgres + pgvector, Letta 0.16.8 server, local embeddings endpoint
+  models/*.env              per-model settings (context length, readout gate, model quirks)
   memstudy/
     render.py, prompt.py    day blocks and the prompt layout
     conditions.py           memory conditions under a token budget
-    mem0_writer.py,         phase A: write each product's memory day by day on the GPU
+    mem0_writer.py,         phase A: write each product's memory day by day
     letta_writer.py,
     cognee_writer.py
     memory_checks.py        leak, event-order and per-admission isolation checks for the writers
-    backends.py, runner.py  resumable scoring (vLLM, fake, prompt-only, hosted API)
+    backends.py, runner.py  resumable scoring (vLLM, fake, prompt-only)
+    sanity_check.py         readout gate for a model scored for the first time
     features.py,            tabular features and cross-fitted LR / XGBoost baselines
-    baselines.py
+    baselines.py, post.py
     evaluate*.py,           weighted AUROC, paired bootstrap, sensitivity analyses,
     length_control.py,      prompt-length controls, report tables
     report_tables.py
+    full_features.py,       whole-cohort tabular comparison (XGBoost, Nori, TabPFN)
+    tabular_gpu.py
     synth.py                synthetic patients with the real schema (used by the tests)
+  analysis/                 evaluation scripts for the later models and the clinical-score,
+                            device-rule and alert-rate comparisons
   tests/                    pytest suite, synthetic data only
-  pod_*.sh, pod_launch.py   launchers for a single-GPU cloud pod
-  ice/                      Slurm jobs for a university GPU cluster
-  colab/                    Colab scripts (model scoring, fine-tune experiment)
-  analysis/                 one-off evaluation scripts (clinical-score thresholds, device scores,
-                            per-model evaluations)
 ```
 
 ## Quick start (synthetic data, no GPU)
@@ -74,32 +89,55 @@ cd memory_study
 pip install -r ../requirements.txt
 python -m pytest -q --ignore=tests/test_cognee.py   # cognee tests need cognee installed
 
-# end-to-end scoring run on 20 synthetic admissions with the fake backend
+# the whole 8B pipeline on 20 synthetic admissions, random scores, no memory products
 python -c "from memstudy.synth import make_dataset, write_dataset; from memstudy.storage import Store; write_dataset(make_dataset(n_pos=10, n_neg=10), Store('/tmp/synth/data'))"
-python run_scoring.py --data /tmp/synth/data --out /tmp/synth/run --backend fake \
-  --configs no_memory:both:-1,recent_window:both:4000,retrieval:both:4000
+DATA=/tmp/synth/data RUNS=/tmp/synth/runs BACKEND=fake SKIP_MEMORY=1 bash scripts/run_llama8b.sh
 ```
 
-`/tmp/synth/run/status.json` reports progress; scores are written per configuration under
-`scores/`. Runs are resumable: rerunning skips rows that are already scored.
+Aggregate results land in `/tmp/synth/runs/s0-llama31-8b-v2/results/`. Runs are resumable:
+rerunning a script skips rows that are already scored, and `status.json` in each run folder shows
+progress.
 
-## Real runs
+## Full run
 
-1. Build the label tables (`sql_cohort/hoi_labels_table_mimic3.sql`), then the study tables
-   (`memory_study/sql/v2_00` to `v2_06`, in order) with `bq query --nouse_legacy_sql < file.sql`.
-2. Export `ms_sample_adm`, `ms_days`, `ms_events`, `ms_notes` as Parquet to your bucket.
-3. Score on a GPU: `python run_scoring.py --data gs://YOUR-BUCKET/data/v2 --out gs://YOUR-BUCKET/runs/<name> --backend vllm --model <hf model> --configs ...`
-   (or the `pod_stage0.sh` / `ice/*.sbatch` wrappers, which read the same settings from `MS_*`
-   environment variables).
-4. Memory products: `MS_SYSTEM=mem0|letta|cognee ./pod_memory.sh` writes memory once (phase A);
-   scoring then reads it with `--restrict-to-memory` and `MS_MEMORY_DIR` (phase B).
-5. Baselines and evaluation run on CPU where the data lives
-   (`python -m memstudy.post`, `memstudy.evaluate`, `memstudy.report_tables`); only aggregate CSVs
-   should leave that machine.
+All commands run from `memory_study/`.
 
-Credentials (a bucket-scoped service-account key, a Hugging Face token for gated models) are read
-from environment variables or files outside the repository and are never committed.
+1. **Labels and tables (BigQuery).** Run `sql_cohort/hoi_labels_table_mimic3.sql`, then
+   `sql/v2_00` to `v2_06` in order, each with `bq query --nouse_legacy_sql < file.sql`.
+2. **Export.** `bq extract` writes only to Cloud Storage, so export each table as Parquet to a
+   private bucket of yours, then copy it down:
+
+   | BigQuery table | local folder |
+   |---|---|
+   | `ms_v2_sample_adm`, `ms_v2_days`, `ms_v2_events`, `ms_v2_notes` | `data/v2/ms_sample_adm`, `ms_days`, `ms_events`, `ms_notes` |
+   | `ms_v2_sens_flags` | `data/v2_sens/ms_sens_flags` |
+   | `ms_v2_clin_scores` | `data/v2_full/ms_v2_clin_scores` |
+
+   For example: `bq extract --destination_format=PARQUET epi_project.ms_v2_days "gs://<your bucket>/v2/ms_days/part-*.parquet"`,
+   then `gcloud storage cp -r gs://<your bucket>/v2/ms_days data/v2/`.
+3. **Models.** Install vLLM on the GPU machine and log in to Hugging Face for the gated
+   models (`huggingface-cli login`; the token stays in your Hugging Face cache, outside the repo).
+4. **Everything:** `bash scripts/run_all.sh`. Or one step at a time:
+   ```bash
+   bash scripts/run_llama8b.sh                       # must come first: builds the saved prompts
+   bash scripts/score_model.sh models/llama31-70b-awq.env
+   bash scripts/score_model.sh models/medgemma2-e4b.env
+   ```
+   Each run's aggregate tables are written to `runs/<run>/results/`.
+5. **Further analyses** (CPU): `python -m memstudy.evaluate_sensitivity`, `python -m memstudy.report_tables`,
+   `memstudy.length_control.length_control(rows, scores)` (a function), and the scripts in
+   `analysis/` (run from `memory_study/`).
+
+### Known gap
+
+The whole-cohort tabular comparison (`memstudy/tabular_gpu.py` and the clinical-score, device-rule
+and alert-rate scripts in `analysis/`) reads inputs under `runs/v2-tabular-compare/inputs/`
+(`features_full.parquet` with folds, `small_rows.parquet`, `feature_sets.json`) and the whole-cohort
+XGBoost scores under `runs/v2-tabular-compare/scores/`. The step that wrote them is not in this
+repository. Its feature builder and folds are `memstudy/full_features.py`.
 
 ## Tested with
 
-vLLM 0.34, Llama 3.1 8B / 70B (AWQ), MedGemma, `mem0ai==2.2.1`, `letta==0.16.8`, `cognee==1.6.11`.
+Models: Llama 3.1 8B and 70B (AWQ), MedGemma 1.5 4B, MedGemma 2 E4B and 26B-A4B, Nemotron 3.5 Super.
+Packages: vLLM 0.34 for the Llama runs; Gemma 4 models need a transformers release that knows them
+(5.22.2 worked); `mem0ai==2.2.1`, `letta==0.16.8`, `cognee==1.6.11`.

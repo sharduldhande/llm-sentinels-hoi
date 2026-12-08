@@ -3,17 +3,14 @@
 Own grid per arm (AUROC with subject-cluster bootstrap), thinking on minus thinking off on the same rows and
 setup, and each arm minus the other LLMs on the same rows and setup. Uses whatever setups are saved so far.
 """
-import os, sys, subprocess, tempfile
-code = tempfile.mkdtemp(prefix="code_")
-subprocess.run(["tar", "xzf", "/content/code.tgz", "-C", code], check=True)
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/content/sa.json"
-sys.path.insert(0, code)
+import os, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # memory_study/
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 from memstudy.storage import Store
 from memstudy.evaluate import evaluate, write_outputs, select_stage_rows, ClusterBootstrap
 
-B = "gs://YOUR-BUCKET"
+B = os.environ.get("EPI_ROOT", ".")  # folder holding data/ and runs/ (run from memory_study/)
 KEY = ["hadm_id", "day_index", "condition", "variant", "budget"]
 ROW = ["hadm_id", "day_index"]
 CFG = ["condition", "variant", "budget"]
@@ -38,7 +35,7 @@ for arm, run in arms.items():
 keys = set(map(tuple, data["off"][1].loc[data["off"][1]["condition"] == "no_memory", ROW].to_numpy()))
 print("rows in the no-memory set:", len(keys))
 pick = lambda df: df[[(h, d) in keys for h, d in zip(df["hadm_id"], df["day_index"])]]
-base = pick(Store(f"{B}/runs/v2-baselines").read_parquet("scores/baselines"))
+base = pick(Store(f"{B}/runs/s0-llama31-8b-v2").read_parquet("scores/baselines"))
 drows = pick(days)
 
 for arm in ("on", "off"):
@@ -98,8 +95,8 @@ tables = []
 on, off = pick(data["on"][1]), pick(data["off"][1])
 if len(on) and len(off):
     tables.append(paired(on, off, "Nemotron think ON", "Nemotron think OFF"))
-others = {"MedGemma 2 26B": "s0-medgemma2-26b-a4b-v2-ice", "MedGemma 2 E4B": "s0-medgemma2-e4b-v2-ice",
-          "MedGemma 1.5": "s0-medgemma15-4b-v2-ice", "Llama 8B": "s0-llama31-8b-v2", "Llama 70B": "s0-llama31-70b-awq-v2-ice"}
+others = {"MedGemma 2 26B": "s0-medgemma2-26b-a4b-v2", "MedGemma 2 E4B": "s0-medgemma2-e4b-v2",
+          "MedGemma 1.5": "s0-medgemma15-4b-v2", "Llama 8B": "s0-llama31-8b-v2", "Llama 70B": "s0-llama31-70b-awq-v2"}
 for name, run in others.items():
     o = pick(load(run)[1])
     for arm_name, arm_df in (("Nemotron think ON", on), ("Nemotron think OFF", off)):

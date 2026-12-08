@@ -1,7 +1,6 @@
 -- Creates NEW table epi_project.ms_v2_ablation_cx72h without modifying any existing tables.
 -- Adds the exact causal cx_72h flag for all 128,209 full-cohort B_v2_workup_naive patient-days
--- so full-cohort XGBoost/LR baselines can be refit and evaluated on the primary rows (NOT cx_72h)
--- on free Colab CPU.
+-- so full-cohort XGBoost/LR baselines can be refit and evaluated on the primary rows (NOT cx_72h).
 --
 -- Definition (identical to ms_v2_days.cx_72h):
 --   TRUE if any microbiologyevents row for the subject (all specimen types, screening included)

@@ -6,7 +6,7 @@
 --   epi_project.ms_v2_notes        current-admission notes strictly censored at b_at_risk_end (no discharge summaries)
 --
 -- Exact column names & types match SCHEMA.md so memstudy/runner.py, features.py and evaluate.py
--- read gs://YOUR-BUCKET/data/v2/{ms_sample_adm,ms_days,ms_events,ms_notes}/ unchanged.
+-- read data/v2/{ms_sample_adm,ms_days,ms_events,ms_notes}/ unchanged.
 -- Ends with AGGREGATE-ONLY verification queries. Patient-level rows stay in BigQuery.
 
 DECLARE salt STRING DEFAULT 'epi-memory-v2';

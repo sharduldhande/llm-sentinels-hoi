@@ -4,7 +4,7 @@ Letta 0.16.8 is the last release of the design with self-editing core memory blo
 archival memory (the product the proposal means); the ``letta`` package on PyPI has since
 become a different tool. It must be installed with dependencies as of its release date
 (``uv pip install --exclude-newer 2026-05-20T00:00:00Z "letta[server,postgres]==0.16.8"``) and
-needs Postgres with pgvector. ``pod_letta_setup.sh`` does that on the pod.
+needs Postgres with pgvector. ``scripts/letta_setup.sh`` does that.
 
 For each selected admission one fresh Letta agent is created. Days are sent to it in order,
 one user message per day, and it manages its own memory with its standard tools. For every
@@ -294,7 +294,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--shard", default=None,
                    help="i/k: write only the selected admissions at positions with index %% k == i, "
-                        "so k pods can share one run (status goes to status-shard-i-of-k.json)")
+                        "so k GPUs can share one run (status goes to status-shard-i-of-k.json)")
     p.add_argument("--top-k", type=int, default=30, help="archival hits saved per scored row")
     p.add_argument("--max-day-chars", type=int, default=24_000)
     p.add_argument("--max-query-chars", type=int, default=4_000)
@@ -350,7 +350,7 @@ def run(argv: list[str] | None = None, *, client: Any = None,
                      for h, g in scored_df.groupby("hadm_id")}
 
     # A shard owns the admissions at positions i, i + k, ... of the selected list. The list is
-    # the same on every pod (hash-ranked, no randomness), so shards never overlap and together
+    # the same on every GPU (hash-ranked, no randomness), so shards never overlap and together
     # cover every selected admission.
     shard_i, shard_k = parse_shard(args.shard)
     mine = [h for pos, h in enumerate(selected) if pos % shard_k == shard_i]

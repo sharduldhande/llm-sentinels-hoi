@@ -33,3 +33,8 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# Local working folders made by the scripts
+logs/
+.cache/
+.venv*/

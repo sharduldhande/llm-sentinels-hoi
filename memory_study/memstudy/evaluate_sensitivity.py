@@ -25,9 +25,9 @@ Outputs aggregates only (no ``hadm_id``, ``subject_id``, or ``day_index`` column
 CLI::
 
     python -m memstudy.evaluate_sensitivity \\
-        --rows gs://.../data/v2/ms_days \\
-        --scores gs://.../runs/s0-llama31-8b-v2/scores \\
-        --flags gs://.../data/v2_sens/ms_sens_flags \\
+        --rows data/v2/ms_days \\
+        --scores runs/s0-llama31-8b-v2/scores \\
+        --flags data/v2_sens/ms_sens_flags \\
         --stage s0 --out results/s0-sensitivity
 """
 

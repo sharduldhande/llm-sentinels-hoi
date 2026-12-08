@@ -7,10 +7,7 @@ every group of prompts, and ``<out>/status.json`` is rewritten after every group
 * a killed or reclaimed session loses at most one group (groups are sized to take about two
   minutes);
 * rerunning the same command skips everything already scored;
-* progress can be read from the bucket without the session (see README.md).
-
-At the end (finished, failed or stopped by ``--max-hours``) the GPU is released unless
-``--no-release-when-done`` is given.
+* progress can be read from ``status.json`` while the run is going (see README.md).
 
 Data rule: stdout gets aggregates only (counts, rates, timings). Prompts, note text, ids and
 per-row scores go only to the output store. Error details go only to ``status.json``.
@@ -22,7 +19,6 @@ import argparse
 import json
 import os
 import platform
-import socket
 import time
 import traceback
 import uuid
@@ -33,7 +29,6 @@ import pandas as pd
 
 from .backends import Score, make_backend
 from .conditions import DEFAULT_CAP, NO_LIMIT, BuiltPrompt, Context, get_condition
-from .release import release_gpu, where
 from .render import build_admissions
 from .storage import Store
 from .prompt import PROMPT_VERSION
@@ -86,7 +81,7 @@ def parse_shard(text: str | None) -> tuple[int, int]:
 def select_rows(days: pd.DataFrame, stage: str, max_admissions: int | None = None,
                 shard: tuple[int, int] = (0, 1)) -> pd.DataFrame:
     """Scored rows for the stage. A shard ``(i, k)`` keeps whole admissions with
-    ``hadm_id % k == i``, so parallel pods never score the same row and each admission's
+    ``hadm_id % k == i``, so parallel GPUs never score the same row and each admission's
     days stay together (needed by stateful memory conditions and prefix caching)."""
     rows = days[days["scored"].astype(bool)]
     if stage == "s0":
@@ -193,15 +188,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stage", default="s0", choices=["s0", "s1"])
     p.add_argument("--configs", default=",".join(STAGE0_CONFIGS),
                    help="comma-separated condition:variant:budget (budget -1 = no limit)")
-    p.add_argument("--backend", default="vllm", choices=["vllm", "fake", "none", "api"],
-                   help="none = build and save prompts only (no GPU); use --tokenizer for exact budgets; "
-                        "api = hosted OpenAI-compatible endpoint (needs --from-prompts and --api-base-url)")
-    p.add_argument("--api-base-url", default=None,
-                   help="https base URL of the hosted endpoint, e.g. https://host/v1 (backend api only)")
-    p.add_argument("--api-key-env", default="MS_API_KEY",
-                   help="name of the environment variable that holds the API key")
-    p.add_argument("--api-concurrency", type=int, default=8)
-    p.add_argument("--api-timeout", type=float, default=300.0)
+    p.add_argument("--backend", default="vllm", choices=["vllm", "fake", "none"],
+                   help="vllm = local GPU; fake = random scores for testing; "
+                        "none = build and save prompts only (no GPU); use --tokenizer for exact budgets")
     p.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct")
     p.add_argument("--dtype", default="auto")
     p.add_argument("--cap", type=int, default=DEFAULT_CAP, help="token cap for no-limit runs")
@@ -229,12 +218,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="score only primary-analysis rows (cx_72h false: no culture in the previous "
                         "72 h); applied after every other row restriction")
     p.add_argument("--shard", default=None,
-                   help="i/k: score only admissions with hadm_id %% k == i (one pod per shard)")
+                   help="i/k: score only admissions with hadm_id %% k == i (one GPU per shard)")
     p.add_argument("--group-size", type=int, default=32, help="first group size; adapts after")
     p.add_argument("--target-group-seconds", type=float, default=120.0)
-    p.add_argument("--max-hours", type=float, default=11.0)
-    p.add_argument("--release-when-done", dest="release", action="store_true", default=True)
-    p.add_argument("--no-release-when-done", dest="release", action="store_false")
+    p.add_argument("--max-hours", type=float, default=None,
+                   help="stop cleanly (state paused_time_limit) before this many hours; default no limit")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--no-save-prompts", dest="save_prompts", action="store_false", default=True,
                    help="do not save each scored prompt under prompts/ next to scores/")
@@ -254,12 +242,12 @@ def run(argv: list[str] | None = None, log=print) -> dict:
     status: dict = {
         "run_id": uuid.uuid4().hex[:12], "state": "starting", "stage": args.stage,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t_start)),
-        "host": socket.gethostname(), "place": where(), "python": platform.python_version(),
+        "python": platform.python_version(),
         "gpu": _gpu_name(), "backend": args.backend, "model": args.model,
         "configs": [c.slug for c in configs], "progress": {}, "rows_total": 0,
         "jobs_total": 0, "jobs_done_before": 0, "jobs_done_now": 0,
         "model_tokens_now": 0, "scoring_seconds_now": 0.0, "tokens_per_second": None,
-        "eta_hours": None, "groups_written": 0, "release": None, "error": None,
+        "eta_hours": None, "groups_written": 0, "error": None,
         "shard": f"{shard[0]}/{shard[1]}",
     }
 
@@ -320,20 +308,6 @@ def run(argv: list[str] | None = None, log=print) -> dict:
             status["enforce_eager"] = bool(args.enforce_eager)
             tc = TokenCounter(backend.tok)
             cap = min(args.cap, mml - 64)
-        elif args.backend == "api":
-            # Saved prompts only: budgets were cut with the tokenizer of the run that built them,
-            # and nothing is rebuilt against a tokenizer we cannot load here.
-            if not args.from_prompts:
-                raise ValueError("--backend api needs --from-prompts")
-            from urllib.parse import urlparse
-
-            backend = make_backend("api", model=args.model, base_url=args.api_base_url or "",
-                                   api_key=os.environ.get(args.api_key_env, ""),
-                                   concurrency=args.api_concurrency, timeout=args.api_timeout,
-                                   seed=args.seed)
-            status["api_host"] = urlparse(args.api_base_url).hostname
-            tc = TokenCounter(args.tokenizer)
-            cap = args.cap
         else:
             backend = make_backend("fake", seed=args.seed) if args.backend == "fake" else None
             tc = TokenCounter(args.tokenizer)
@@ -391,7 +365,8 @@ def run(argv: list[str] | None = None, log=print) -> dict:
                     raise RuntimeError(f"{missing} rows of {cfg.slug} have no saved prompt")
             i, current = 0, None
             while i < len(todo):
-                remaining = args.max_hours * 3600 - (time.time() - t_start)
+                remaining = (float("inf") if args.max_hours is None
+                             else args.max_hours * 3600 - (time.time() - t_start))
                 if remaining < max(300.0, 1.5 * last_group_seconds):
                     stopped_for_time = True
                     break
@@ -469,16 +444,6 @@ def run(argv: list[str] | None = None, log=print) -> dict:
                            "traceback": traceback.format_exc()}
         save("error")
         log(f"run {status['run_id']} failed: {type(e).__name__} (details in status.json)")
-    finally:
-        if args.release:
-            status["release"] = "requested"
-            save()
-            try:
-                status["release"] = release_gpu(log)
-                save()
-            except Exception as e:
-                status["release"] = f"failed: {type(e).__name__}"
-                save()
     return status
 
 

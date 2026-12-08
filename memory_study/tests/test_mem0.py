@@ -197,7 +197,6 @@ def test_saved_memory_config_budget_rank_order_and_empty_fallback(tmp_path, monk
 
 
 def test_saved_memory_works_with_runner(tmp_path, monkeypatch):
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     data = make_dataset(n_pos=4, n_neg=4, seed=9)
     d_path = str(tmp_path / "data")
     o_path = str(tmp_path / "out")

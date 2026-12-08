@@ -1,20 +1,17 @@
 """Evaluate MedGemma 2 E4B on the 445 primary rows: own grid, then paired against MedGemma 1.5, the 8B and
 the 70B on the same rows and setup. CPU only. Aggregates only."""
-import os, sys, subprocess, tempfile
-code = tempfile.mkdtemp(prefix="code_")
-subprocess.run(["tar", "xzf", "/content/code.tgz", "-C", code], check=True)
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/content/sa.json"
-sys.path.insert(0, code)
+import os, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # memory_study/
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 from memstudy.storage import Store
 from memstudy.evaluate import evaluate, write_outputs, select_stage_rows, ClusterBootstrap
-B = "gs://YOUR-BUCKET"
+B = os.environ.get("EPI_ROOT", ".")  # folder holding data/ and runs/ (run from memory_study/)
 KEY = ["hadm_id", "day_index", "condition", "variant", "budget"]
 ROW = ["hadm_id", "day_index"]
 CFG = ["condition", "variant", "budget"]
 days = Store(f"{B}/data/v2").read_parquet("ms_days")
-st = Store(f"{B}/runs/s0-medgemma2-e4b-v2-ice")
+st = Store(f"{B}/runs/s0-medgemma2-e4b-v2")
 mg = st.read_parquet("scores")
 n_raw = len(mg)
 mg = mg.drop_duplicates(KEY, keep="last")
@@ -24,7 +21,7 @@ print("E4B scores:", n_raw, "rows,", n_raw - len(mg), "duplicates dropped; confi
 keys = set(map(tuple, mg.loc[mg["condition"] == "no_memory", ROW].to_numpy()))
 print("rows in the no-memory set:", len(keys))
 pick = lambda df: df[[(h, d) in keys for h, d in zip(df["hadm_id"], df["day_index"])]]
-base = pick(Store(f"{B}/runs/v2-baselines").read_parquet("scores/baselines"))
+base = pick(Store(f"{B}/runs/s0-llama31-8b-v2").read_parquet("scores/baselines"))
 drows = pick(days)
 REFS = [("no_memory", "both", -1)] + [("recent_window", "both", b) for b in (1000, 4000, 16000)]
 if (mg["condition"] == "full_history").any():
@@ -59,7 +56,7 @@ sel = select_stage_rows(drows, "s0")
 boot = ClusterBootstrap(sel["subject_id"].to_numpy(), 1000, 0)
 pos = {k: i for i, k in enumerate(zip(sel["hadm_id"], sel["day_index"]))}
 y, w = sel["y"].to_numpy(), sel["w"].to_numpy()
-others = {"MedGemma 1.5": "s0-medgemma15-4b-v2-ice", "Llama 8B": "s0-llama31-8b-v2", "Llama 70B": "s0-llama31-70b-awq-v2-ice"}
+others = {"MedGemma 1.5": "s0-medgemma15-4b-v2", "Llama 8B": "s0-llama31-8b-v2", "Llama 70B": "s0-llama31-70b-awq-v2"}
 out = []
 for name, run in others.items():
     o = pick(Store(f"{B}/runs/{run}").read_parquet("scores").drop_duplicates(KEY, keep="last"))

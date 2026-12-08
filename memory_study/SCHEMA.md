@@ -1,8 +1,8 @@
 # Data schema
 
 Four tables, built in BigQuery (`epi_project` dataset) by `sql/01_sample.sql`, `sql/02_notes.sql`
-and `sql/03_events.sql`, and exported as Parquet to `gs://YOUR-BUCKET/data/v1/<table>/`.
-All of them are patient-level: they stay in BigQuery, the private bucket and the GPU runtime.
+and `sql/03_events.sql`, and exported as Parquet to `data/<version>/<table>/` (see the top-level README).
+All of them are patient-level: they stay in BigQuery and on the machine that runs the study.
 `memstudy/synth.py` produces synthetic tables with exactly these columns for tests.
 
 ## Visibility rule

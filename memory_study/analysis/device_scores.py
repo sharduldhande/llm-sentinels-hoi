@@ -1,4 +1,4 @@
-"""Device-based clinical rules (indwelling devices as infection routes) against the other scores. Colab CPU.
+"""Device-based clinical rules (indwelling devices as infection routes) against the other scores. CPU only.
 Aggregates only. Dec 7, 2026.
 
 No training. Higher = riskier. Devices: central line, mechanical ventilation, urinary catheter
@@ -13,16 +13,13 @@ Comparison 1: whole cohort, primary days, unweighted, 500 patient-cluster bootst
 Comparison 2: the 445 LLM days, stage-0 sampling weights, 1,000 draws.
 Alert view (comparison 1): "dev_eligible >= 1" against XGBoost (history) raising the same number of alerts.
 """
-import os, sys, subprocess, shutil
-shutil.rmtree("/content/code", ignore_errors=True); os.makedirs("/content/code")
-subprocess.run(["tar", "xzf", "/content/code.tgz", "-C", "/content/code"], check=True)
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/content/sa.json"
-sys.path.insert(0, "/content/code")
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # memory_study/
 import numpy as np, pandas as pd
 from memstudy.storage import Store
 from memstudy.evaluate import weighted_auroc, select_stage_rows
 
-B = "gs://YOUR-BUCKET"
+B = os.environ.get("EPI_ROOT", ".")  # folder holding data/ and runs/ (run from memory_study/)
 ROW = ["hadm_id", "day_index"]
 DEV = ["central_line", "mech_vent", "urinary_catheter"]
 tab = Store(f"{B}/runs/v2-tabular-compare")
@@ -75,7 +72,8 @@ print("share of primary days with >=1 device today", round(float((d1["dev_today"
 t1 = table(d1, np.ones(len(d1)), 500, 0)
 print("===== COMPARISON 1 (whole cohort, primary days) =====")
 print(t1.to_string(index=False))
-t1.to_csv("/content/device_scores_comparison1.csv", index=False)
+os.makedirs("results", exist_ok=True)
+t1.to_csv("results/device_scores_comparison1.csv", index=False)
 
 # alert view: dev_eligible >= 1 against XGBoost at the same alert count
 y1 = d1["y"].to_numpy(int)
@@ -91,7 +89,7 @@ for k in (1, 2):
 sel = select_stage_rows(Store(f"{B}/data/v2").read_parquet("ms_days"), "s0")
 sel = sel[~sel["cx_72h"].astype(bool)]
 KEY = ROW + ["condition", "variant", "budget"]
-k70 = Store(f"{B}/runs/s0-llama31-70b-awq-v2-ice").read_parquet("scores").drop_duplicates(KEY, keep="last")
+k70 = Store(f"{B}/runs/s0-llama31-70b-awq-v2").read_parquet("scores").drop_duplicates(KEY, keep="last")
 keys = k70.loc[k70["condition"] == "no_memory", ROW].drop_duplicates()
 d2 = sel[ROW + ["subject_id", "y", "w"]].merge(keys, on=ROW).merge(
     f.drop(columns=["subject_id", "y_v2", "cx_72h"]), on=ROW, how="left").reset_index(drop=True)
@@ -99,5 +97,5 @@ print("comparison 2: days", len(d2), "infections", int(d2["y"].sum()))
 t2 = table(d2, d2["w"].to_numpy(float), 1000, 0)
 print("===== COMPARISON 2 (445 LLM days, weighted) =====")
 print(t2.to_string(index=False))
-t2.to_csv("/content/device_scores_comparison2.csv", index=False)
+t2.to_csv("results/device_scores_comparison2.csv", index=False)
 print("DONE")

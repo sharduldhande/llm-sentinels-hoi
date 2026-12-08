@@ -264,7 +264,6 @@ def test_features_use_only_visible_days(data):
 def test_rows_scored_by_another_job_meanwhile_are_not_scored_again(tmp_path, data, monkeypatch):
     from memstudy.backends import FakeBackend
 
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     d, o = _write(tmp_path, data)
     first, second = "no_memory:both:-1", "recent_window:both:2048"
     # a reference run, to borrow finished score rows from
@@ -297,7 +296,6 @@ def test_rows_scored_by_another_job_meanwhile_are_not_scored_again(tmp_path, dat
 
 
 def test_primary_only_scores_only_rows_without_a_recent_culture(tmp_path, data, monkeypatch):
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     d2 = {k: v.copy() for k, v in data.items()}
     days = d2["ms_days"]
     days["cx_72h"] = (days["day_index"] % 3 == 0)
@@ -338,8 +336,6 @@ CONFIGS = "no_memory:both:-1,full_history:both:-1,recent_window:both:2048"
 
 
 def test_runner_end_to_end_and_resume(tmp_path, data, monkeypatch, capsys):
-    released = []
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: released.append(1) or "test")
     d, o = _write(tmp_path, data)
     args = ["--data", d, "--out", o, "--stage", "s1", "--backend", "fake", "--configs", CONFIGS,
             "--group-size", "7"]
@@ -359,12 +355,12 @@ def test_runner_end_to_end_and_resume(tmp_path, data, monkeypatch, capsys):
 
     monkeypatch.setattr(backends.FakeBackend, "score", flaky)
     st1 = R.run(args)
-    assert st1["state"] == "error" and released == [1]
+    assert st1["state"] == "error"
     assert st1["groups_written"] == 3
     # second session finishes without rescoring finished rows
     monkeypatch.setattr(backends.FakeBackend, "score", orig)
     st2 = R.run(args)
-    assert st2["state"] == "completed" and released == [1, 1]
+    assert st2["state"] == "completed"
     assert st2["jobs_done_before"] == st1["jobs_done_now"] > 0   # nothing rescored
     out = Store(o)
     scores = out.read_parquet("scores")
@@ -382,7 +378,6 @@ def test_runner_end_to_end_and_resume(tmp_path, data, monkeypatch, capsys):
 
 
 def test_runner_time_guard_pauses(tmp_path, data, monkeypatch):
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     d, o = _write(tmp_path, data)
     st = R.run(["--data", d, "--out", o, "--stage", "s0", "--backend", "fake",
                 "--configs", "no_memory:both:-1", "--max-hours", "0.01"])
@@ -390,18 +385,15 @@ def test_runner_time_guard_pauses(tmp_path, data, monkeypatch):
     assert st["jobs_done_now"] == 0
 
 
-def test_runner_stage0_subset_and_no_release(tmp_path, data, monkeypatch):
-    called = []
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: called.append(1) or "test")
+def test_runner_stage0_subset(tmp_path, data, monkeypatch):
     d, o = _write(tmp_path, data)
     st = R.run(["--data", d, "--out", o, "--stage", "s0", "--backend", "fake",
-                "--configs", "no_memory:both:-1", "--no-release-when-done"])
+                "--configs", "no_memory:both:-1"])
     expected = int((data["ms_days"]["scored"] & data["ms_days"]["in_stage0"]).sum())
-    assert st["state"] == "completed" and st["rows_total"] == expected and called == []
+    assert st["state"] == "completed" and st["rows_total"] == expected
 
 
 def test_shards_partition_the_work(tmp_path, data, monkeypatch):
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     d, o = _write(tmp_path, data)
     totals = []
     for i in range(3):
@@ -419,7 +411,6 @@ def test_shards_partition_the_work(tmp_path, data, monkeypatch):
 
 
 def test_prompts_are_saved_and_can_be_rescored(tmp_path, data, monkeypatch):
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
     d, o = _write(tmp_path, data)
     cfg = "full_history:both:-1,recent_window:both:2048"
     R.run(["--data", d, "--out", o, "--stage", "s1", "--backend", "fake", "--configs", cfg])
@@ -447,43 +438,6 @@ def test_prompts_are_saved_and_can_be_rescored(tmp_path, data, monkeypatch):
     st = R.run(["--data", d, "--out", str(tmp_path / "out3"), "--stage", "s1", "--backend", "fake",
                 "--configs", "no_memory:both:-1", "--from-prompts", o])
     assert st["state"] == "error"
-
-
-def test_api_backend_scores_saved_prompts_only(tmp_path, data, monkeypatch):
-    import math
-
-    from memstudy.backends import APIBackend
-
-    monkeypatch.setattr(R, "release_gpu", lambda log=print: "test")
-    d, o = _write(tmp_path, data)
-    cfg = "no_memory:both:-1"
-    R.run(["--data", d, "--out", o, "--stage", "s1", "--backend", "none", "--configs", cfg])
-    sent = []
-
-    def fake_post(self, payload):
-        sent.append(payload["messages"][-1]["content"])
-        return {"choices": [{"logprobs": {"content": [{"token": "No", "top_logprobs": [
-            {"token": "No", "logprob": math.log(0.8)}, {"token": "Yes", "logprob": math.log(0.2)}]}]}}],
-            "usage": {"prompt_tokens": 7}}
-
-    monkeypatch.setattr(APIBackend, "_http_post", fake_post)
-    monkeypatch.setenv("MS_API_KEY", "k")
-    base = ["--data", d, "--stage", "s1", "--backend", "api", "--model", "big", "--configs", cfg]
-    # no saved prompts given: refuses before any request
-    st = R.run(base + ["--out", str(tmp_path / "a1"), "--api-base-url", "https://example.invalid/v1"])
-    assert st["state"] == "error" and not sent
-    # no URL: refuses
-    st = R.run(base + ["--out", str(tmp_path / "a2"), "--from-prompts", o])
-    assert st["state"] == "error" and not sent
-    o3 = str(tmp_path / "a3")
-    st = R.run(base + ["--out", o3, "--from-prompts", o, "--api-base-url", "https://example.invalid/v1"])
-    assert st["state"] == "completed" and st["api_host"] == "example.invalid"
-    scores = Store(o3).read_parquet("scores")
-    prompts = Store(o).read_parquet("prompts")
-    assert len(scores) == len(prompts) == len(sent)
-    assert sorted(sent) == sorted(prompts["user_text"])
-    assert np.allclose(scores["score"], math.log(0.2) - math.log(0.8))
-    assert (scores["model_tokens"] == 7).all() and (scores["forced"] == 0).all()
 
 
 def test_config_parsing():
