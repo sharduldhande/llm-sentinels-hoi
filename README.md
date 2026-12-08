@@ -1,7 +1,21 @@
 # epi-project
 
-Code for the CSE 8803 EPI course project (Georgia Tech, Fall 2026). This repo holds code only.
-It contains no MIMIC data: patient-level rows stay in BigQuery under the PhysioNet data use agreement.
+Code for the CSE 8803 EPI course project (Georgia Tech, Fall 2026):
+**Self-Consistency and Memory Efficiency over Long Patient Contexts: HOI Surveillance.**
+Authors: Shardul Dhande and Ji Hong Cha.
+
+The project asks how agent memory (full history, sliding windows, retrieval, and the memory products
+Mem0, Letta, cognee and OptMem) affects an LLM's daily prediction of hospital-onset infection (HOI).
+It was carried out on two databases, each in its own folder with its own README:
+
+| Folder | Database | What it holds |
+|---|---|---|
+| [`MIMIC-IV/`](MIMIC-IV/README.md) | MIMIC-IV | LLM memory configurations with Llama 3.2 3B and Gemma 4 31B, stability experiments, and trained baselines |
+| [`MIMIC-III/`](MIMIC-III/README.md) | MIMIC-III (with clinical notes) | Memory under fixed token budgets with Llama 3.1 8B and 70B, MedGemma and Nemotron, the memory products Mem0, Letta and cognee, and whole-cohort tabular baselines |
+| [`sql/`](#sql-scripts-sql) | both | The shared HOI label definitions (below) |
+
+This repo is for code and aggregate results only. No MIMIC data belongs here: under the PhysioNet
+data use agreement, patient-level rows stay in BigQuery or on the machine that runs the study.
 
 ## SQL scripts (`sql/`)
 
@@ -84,5 +98,6 @@ These are the results from the Nov 25, 2026 run:
 | MIMIC-IV | 142,689 | 6,517 | 16,410 | 1,022,478 | 6,517 | 0 |
 | MIMIC-III | 19,260 | 1,816 | 4,504 | 176,315 | 1,816 | 0 |
 
-The cohort and label logic is copied from the project's summary queries (`hai_confirmed_summary*.sql`,
-which aren't in this repo yet), and the counts match the cohort statistics reported in the milestone.
+The cohort and label logic is copied from the project's summary queries
+(`MIMIC-III/sql_cohort/hai_confirmed_summary*.sql`), and the counts match the cohort statistics
+reported in the milestone.

@@ -1,4 +1,4 @@
-# Agent memory for hospital-onset infection prediction
+# MIMIC-III: agent memory for hospital-onset infection prediction
 
 Code for a course project (CSE 8803 EPI, Georgia Tech) that asks one question:
 
@@ -45,7 +45,7 @@ parallelism). Letta needs root on that machine for Postgres (see `scripts/letta_
 ## Layout
 
 ```
-sql_cohort/                 HOI label tables and cohort summaries (MIMIC-III; MIMIC-IV labels)
+sql_cohort/                 cohort summary queries (the label scripts are in ../sql/)
 memory_study/
   sql/                      extraction for the memory study: v2 labels, sample, notes, events,
                             sensitivity flags, clinical scores
@@ -102,7 +102,7 @@ progress.
 
 All commands run from `memory_study/`.
 
-1. **Labels and tables (BigQuery).** Run `sql_cohort/hoi_labels_table_mimic3.sql`, then
+1. **Labels and tables (BigQuery).** Run `../sql/hoi_labels_table_mimic3.sql`, then
    `sql/v2_00` to `v2_06` in order, each with `bq query --nouse_legacy_sql < file.sql`.
 2. **Export.** `bq extract` writes only to Cloud Storage, so export each table as Parquet to a
    private bucket of yours, then copy it down:
