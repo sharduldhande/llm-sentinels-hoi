@@ -1,0 +1,2 @@
+memory_model,input_variant,repeat_index,attempted,successful,failed,avg_prediction_input_tokens,avg_prediction_output_tokens,avg_prediction_seconds
+letta,reformatted,1,7202,7202,0,481.6241,12.0004,0.61

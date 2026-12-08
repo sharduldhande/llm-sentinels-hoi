@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+decision_tree,6254,990,51,0.008154780940198274,0.6240086232784263,0.01307387577446688

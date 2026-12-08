@@ -1,0 +1,241 @@
+{
+  "llm_settings": {
+    "gemma4_e2b": {
+      "llm_model": "google/gemma-4-E2B-it",
+      "model_digest": "fa87dd491a87c2a3e0326507a4cad439bfcb25321ef0660fab1c576eba766ed3",
+      "backend": "vllm",
+      "model_identity": {
+        "backend": "vllm",
+        "model": "google/gemma-4-E2B-it",
+        "root": "google/gemma-4-E2B-it",
+        "revision": null,
+        "revision_verified_from_snapshot_path": false,
+        "vllm_version": "0.34.0",
+        "max_model_len": 8192,
+        "thinking": false,
+        "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+      },
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "thinking": false,
+      "top_p": 1.0,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gemma4_e4b": {
+      "llm_model": "google/gemma-4-E4B-it",
+      "model_digest": "9fbe385aee0e08d6db4be2376c9412de7df56017dfd6e15439ce20bec072fdab",
+      "backend": "vllm",
+      "model_identity": {
+        "backend": "vllm",
+        "model": "google/gemma-4-E4B-it",
+        "root": "google/gemma-4-E4B-it",
+        "revision": null,
+        "revision_verified_from_snapshot_path": false,
+        "vllm_version": "0.34.0",
+        "max_model_len": 8192,
+        "thinking": false,
+        "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+      },
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "thinking": false,
+      "top_p": 1.0,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "llama32_3b": {
+      "llm_model": "llama3.2:3b",
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "backend": null,
+      "model_identity": null,
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "thinking": null,
+      "top_p": null,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gemma4_31b": {
+      "llm_model": "google/gemma-4-31B-it",
+      "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+      "backend": "vllm",
+      "model_identity": {
+        "backend": "vllm",
+        "model": "google/gemma-4-31B-it",
+        "root": "google/gemma-4-31B-it",
+        "revision": null,
+        "revision_verified_from_snapshot_path": false,
+        "vllm_version": "0.34.0",
+        "max_model_len": 8192,
+        "thinking": false,
+        "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+      },
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "thinking": false,
+      "top_p": 1.0,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "context_hashes": {
+    "gemma4_e2b": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357",
+    "gemma4_e4b": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357",
+    "llama32_3b": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357",
+    "gemma4_31b": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357"
+  },
+  "paper_baseline_validation": {
+    "input_hashes_verified": true,
+    "logistic_predictions_hash_verified": true,
+    "feature_allowlist_verified": true,
+    "fold_exports_verified": [
+      "length_of_stay",
+      "decision_tree",
+      "naive_bayes",
+      "xgboost",
+      "feedforward_nn",
+      "autoencoder_knn"
+    ],
+    "source_hashes": {
+      "predictive_baselines.py": "verified",
+      "logistic_regression_baseline.py": "verified"
+    }
+  },
+  "paper_baseline_config": {
+    "schema_version": 1,
+    "script_sha256": "4feddeafbe1597b0c996fc4e5b08921b58a9623975400a14068b42a11e92cec1",
+    "logistic_script_sha256": "a26685a28cfc83e913ef85cd96f6b1ab4e95df04b49e11ad8526f1e6856ad2b3",
+    "input_sha256": {
+      "patient_daily.csv": "d35cfd5a7b683a526eb3f79d938d701a7525910124153bfa2d97132ddaba51f4",
+      "infection_labels.csv": "10f7f164ae891810249b3c7102f86917b22d5c1327ba157b3251f2d523e46e3d"
+    },
+    "logistic_predictions_sha256": "4061bb821aac5e657540690d75d553c994b66162af73cb33d79119883e51ca58",
+    "folds": 5,
+    "seed": 42,
+    "epochs": 20,
+    "device": "cpu",
+    "threads": 4,
+    "excluded_short_followup": 948,
+    "features": [
+      "age",
+      "hospital_day",
+      "wbc",
+      "neutrophils_pct",
+      "crp",
+      "lactate",
+      "creatinine",
+      "glucose",
+      "platelets",
+      "hemoglobin",
+      "sodium",
+      "bicarbonate",
+      "gender"
+    ],
+    "notes": [
+      "Same held-out patients and folds verified against the existing LR predictions.",
+      "No hyperparameter search; fixed settings. Neural nets use unweighted binary cross entropy, autoencoder uses reconstruction loss.",
+      "GRU sees only chronological eligible prefixes, never future data.",
+      "Length of stay uses elapsed hospital-day index; its risk score is not an infection probability.",
+      "No external validation or calibration. Keep patient-level outputs restricted."
+    ]
+  },
+  "seed": 42,
+  "n_bootstrap": 2000,
+  "primary_models": [
+    "logistic_regression",
+    "random_forest",
+    "catboost",
+    "tabpfn_35",
+    "tabicl_v2",
+    "gru",
+    "length_of_stay",
+    "decision_tree",
+    "naive_bayes",
+    "xgboost",
+    "feedforward_nn",
+    "autoencoder_knn",
+    "gemma4_e2b",
+    "gemma4_e4b",
+    "llama32_3b",
+    "gemma4_31b"
+  ],
+  "eligible": {
+    "n_days": 6254,
+    "n_admissions": 1000,
+    "n_patients": 990,
+    "positives": 51,
+    "prevalence": 0.008154780940198274
+  },
+  "notes": [
+    "Primary cohort excludes partial SOFA because missing labs can restrict its coverage.",
+    "Secondary cohort matches every model including partial SOFA.",
+    "Intervals resample patients with replacement and keep all their matched days; conditional on existing trained models, no refitting.",
+    "Pairwise intervals are unadjusted, exploratory and not multiplicity-corrected.",
+    "LLM reference condition is original full-history repeat 1; comparisons are not controlled size-only ablations.",
+    "Check model settings and context hashes before making controlled model-size claims.",
+    "Elapsed length of stay and partial SOFA are rank scores, not probabilities; no 0.5 threshold metrics are computed for them.",
+    "New GRU retained; earlier GRU not counted separately.",
+    "Saved folds and source fingerprints validate consistency but cannot independently prove absence of training leakage. No SIS/SILI agent-based models are included."
+  ]
+}

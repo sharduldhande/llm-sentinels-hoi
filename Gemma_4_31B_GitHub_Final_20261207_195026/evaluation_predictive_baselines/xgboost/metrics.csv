@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+xgboost,6254,990,51,0.008154780940198274,0.6645471988569731,0.015644444906961867

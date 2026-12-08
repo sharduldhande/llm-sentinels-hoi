@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+naive_bayes,6254,990,51,0.008154780940198274,0.6438092889904632,0.01152552157942728

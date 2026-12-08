@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+length_of_stay,6254,990,51,0.008154780940198274,0.5628680619434618,0.008700820413016232

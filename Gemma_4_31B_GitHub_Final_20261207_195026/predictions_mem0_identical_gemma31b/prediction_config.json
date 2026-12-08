@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "models": [
+    "mem0"
+  ],
+  "variants": [
+    "original"
+  ],
+  "llm_model": "google/gemma-4-31B-it",
+  "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+  "seed": 42,
+  "temperature": 0.0,
+  "num_ctx": 8192,
+  "num_predict": 128,
+  "repeats": 1,
+  "max_admissions": 0,
+  "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "infection_probability": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "infection_probability"
+    ],
+    "additionalProperties": false
+  },
+  "context_sha256": {
+    "mem0__original.jsonl": "7497ccd205e66b726c959ff2754946766de12fa9b306c479eaca977ff5201489"
+  },
+  "selected_admissions": 1000,
+  "prediction_rows_per_configuration": 7202,
+  "planned_predictions": 7202,
+  "backend": "vllm",
+  "vllm_url": "http://127.0.0.1:8000",
+  "model_identity": {
+    "backend": "vllm",
+    "model": "google/gemma-4-31B-it",
+    "root": "google/gemma-4-31B-it",
+    "revision": null,
+    "revision_verified_from_snapshot_path": false,
+    "vllm_version": "0.34.0",
+    "max_model_len": 8192,
+    "thinking": false,
+    "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+  },
+  "context_budget_method": "server_chat_tokenizer",
+  "thinking": false,
+  "top_p": 1.0,
+  "prediction_timing": "completion request wall time; excludes tokenization preflight",
+  "repeat_start": 2,
+  "repeat_seed_mode": "fixed"
+}

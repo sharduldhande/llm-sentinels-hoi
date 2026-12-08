@@ -1,0 +1,5 @@
+memory_model,input_variant,repeat_index,attempted,successful,failed,avg_prediction_input_tokens,avg_prediction_output_tokens,avg_prediction_seconds
+full_history,reformatted,1,7202,7195,7,696.2186,12.021,0.6019
+full_history,repeated,1,7202,7184,18,761.0813,12.0134,0.576
+sliding_window,reformatted,1,7202,7202,0,307.6862,12.0004,0.5838
+sliding_window,repeated,1,7202,7202,0,333.4243,12.001,0.5996

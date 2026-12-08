@@ -1,0 +1,38 @@
+{
+  "model": "gru",
+  "seed": 42,
+  "threshold": 0.5,
+  "folds": 5,
+  "features": [
+    "age",
+    "hospital_day",
+    "wbc",
+    "neutrophils_pct",
+    "crp",
+    "lactate",
+    "creatinine",
+    "glucose",
+    "platelets",
+    "hemoglobin",
+    "sodium",
+    "bicarbonate",
+    "gender"
+  ],
+  "reference": "evaluation_logistic_regression",
+  "excluded_short_followup_days": 948,
+  "device": "cuda",
+  "torch_version": "2.14.0+cu130",
+  "epochs": 30,
+  "hidden": 32,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW, weight_decay=0.0001",
+  "loss": "unweighted BCE with logits",
+  "architecture": "one-layer unidirectional GRU, linear output, no cross-admission state",
+  "preprocessing": "same train-fold-fitted preprocessing as logistic; right padding masked in loss",
+  "notes": [
+    "Fixed hyperparameters; no test-fold tuning.",
+    "Patient-level output is restricted.",
+    "Out-of-fold results are not external validation."
+  ]
+}

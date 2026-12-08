@@ -1,0 +1,80 @@
+{
+  "llm_model": "google/gemma-4-31B-it",
+  "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+  "settings": {
+    "llm_model": "google/gemma-4-31B-it",
+    "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+    "seed": 42,
+    "temperature": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "infection_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "infection_probability"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "backend": "vllm",
+  "model_identity": {
+    "backend": "vllm",
+    "model": "google/gemma-4-31B-it",
+    "root": "google/gemma-4-31B-it",
+    "revision": null,
+    "revision_verified_from_snapshot_path": false,
+    "vllm_version": "0.34.0",
+    "max_model_len": 8192,
+    "thinking": false,
+    "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+  },
+  "prediction_dirs": [
+    "predictions_baseline_gemma31b",
+    "predictions_mem0_gemma31b",
+    "predictions_letta_gemma31b",
+    "predictions_optmem_gemma31b",
+    "predictions_baseline_variants_gemma31b",
+    "predictions_mem0_reformatted_gemma31b",
+    "predictions_mem0_repeated_gemma31b",
+    "predictions_letta_reformatted_gemma31b",
+    "predictions_letta_repeated_gemma31b",
+    "predictions_optmem_reformatted_gemma31b",
+    "predictions_optmem_repeated_gemma31b",
+    "predictions_baseline_identical_gemma31b",
+    "predictions_mem0_identical_gemma31b",
+    "predictions_letta_identical_gemma31b",
+    "predictions_optmem_identical_gemma31b"
+  ],
+  "targets": "patient_histories/prediction_targets.csv",
+  "include_short_followup": false,
+  "threshold": 0.5,
+  "total_attempts": 144040,
+  "stability_thresholds": [
+    0.01,
+    0.02,
+    0.05,
+    0.5
+  ],
+  "global_matched_days": 6237,
+  "global_matched_positives": 51,
+  "warnings": [],
+  "notes": [
+    "Primary comparison uses the intersection of successful eligible patient-days for each variant/repeat.",
+    "Average precision (AP) is used as the AUPRC summary; prevalence is its no-skill reference.",
+    "A missing score is never replaced with zero. Coverage is reported separately.",
+    "Threshold metrics are exploratory; no calibration or threshold fitting is performed.",
+    "Memory token totals are omitted when accounting is incomplete; shared/reused memory work is not charged as a new actual run by this evaluator.",
+    "These are descriptive patient-day metrics; repeated days are correlated. No confidence intervals or significance claims.",
+    "Stability comparisons use matched successful predictions; same-seed and different-seed repeats are distinguished; identical-input context hashes are verified.",
+    "Pairwise stability can use different cohorts. Global stability uses the intersection across every configuration and reports descriptive differences from the original same-seed repeat.",
+    "Repeated inference reuses existing memory contexts: memory costs in per-configuration tables are not new memory construction costs. Alert thresholds are exploratory and not clinically validated."
+  ]
+}

@@ -1,0 +1,4 @@
+cohort,n_days,n_patients,n_admissions,positives,prevalence
+eligible,6254,990,1000,51,0.008154780940198274
+original_common,6008,990,1000,51,0.008488681757656458
+stability_common,5962,990,1000,51,0.008554176450855417

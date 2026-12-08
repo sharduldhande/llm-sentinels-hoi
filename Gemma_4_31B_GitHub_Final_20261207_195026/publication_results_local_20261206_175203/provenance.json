@@ -1,0 +1,26 @@
+{
+  "unified_files": {
+    "comparison_config.json": "8591e020c428238d0232630a311374bb9a2711a877a54017b0befdbe5dcabab5",
+    "model_comparison.csv": "6302e12467c1838329d8e692f1beb0ef1eb43c01287ac90fb32f12d2be8fd70f",
+    "paired_performance_differences.csv": "41e70d18639fa9ed129f5423266dd9c527e852c325d2c3024d00eaeaa0410a45",
+    "performance_ci.csv": "dcbe0df960969120f82b04124d551bb2ad3f25a35578a9dc61848e8779707103",
+    "prediction_coverage.csv": "12fc910211a4f41ddfeedbe65d2f9291fe402488c6e1e453722e618994882aa8",
+    "screening_budget.csv": "a18a53eb13f62e145fa7dc7dd811b41a05633eaf5bc97dbb7a786b42b4cdca56"
+  },
+  "cross_files": {
+    "cohorts.csv": "77cb9107d41407f5f3e254ecc9c74a4b76a3b3e908d0d13660961786d04ddc3f",
+    "comparison_config.json": "44f096ca90c5196ac7ccfabcc7796684597b02f1f4936a743d4ba02d7f79b031",
+    "efficiency_comparison.csv": "a61f0b470d40d70e456aa1656abb5724ff93e2388c7930dbecd4bb8c94f59381",
+    "paired_performance_differences.csv": "9cf444d524a92cb85ff83f84c958367e2420855943c5a79aedb99bf381b6e640",
+    "paired_stability_differences.csv": "418a33905461bede41c744767b6c4037f653510464a87b9876ead6c4d39c451a",
+    "paired_temporal_differences.csv": "f7637ee832b85f16cde87a5e2886fb17e164220b739b5aa51a4169dd84474041",
+    "performance_ci.csv": "b2fe4843aed67fa5d9b9a9fef0edb3ad446b0e2af93085574e9bf785c9144238",
+    "prediction_coverage.csv": "97b0295fea74ad1f3b32e5cd8c60a798ffa74e6f3bf0bf7345eb6efa7e64b210",
+    "stability_ci.csv": "52995bdf3a4c87b4ede9dd2741f5576273136b2547b07a7ca0628df30d28356c",
+    "subgroup_metrics.csv": "a8f615c77fb9351b27f535116eec9d24a807f1075f47ae2f6a43b116058f8555",
+    "temporal_ci.csv": "3f070014e6aef0755456604d4e1d8b7b5adfdc81e85cc5824508992a1c798deb"
+  },
+  "context_audit": "4 differing files verified, 28,808 matching context rows",
+  "curves_rebuilt": true,
+  "bootstrap": 2000
+}

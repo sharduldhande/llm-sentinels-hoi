@@ -1,0 +1,48 @@
+{
+  "models": [
+    "random_forest",
+    "catboost"
+  ],
+  "seed": 42,
+  "threshold": 0.5,
+  "folds": 5,
+  "workers": 8,
+  "features": [
+    "age",
+    "hospital_day",
+    "wbc",
+    "neutrophils_pct",
+    "crp",
+    "lactate",
+    "creatinine",
+    "glucose",
+    "platelets",
+    "hemoglobin",
+    "sodium",
+    "bicarbonate",
+    "gender"
+  ],
+  "excluded_short_followup_days": 948,
+  "reference": "evaluation_logistic_regression",
+  "split": "Exact saved logistic patient folds",
+  "preprocessing": "Same fold-fitted imputation, missingness indicators, scaling and one-hot encoding as logistic",
+  "hyperparameters": {
+    "random_forest": {
+      "n_estimators": 500,
+      "min_samples_leaf": 5
+    },
+    "catboost": {
+      "iterations": 500,
+      "depth": 5,
+      "learning_rate": 0.03,
+      "task_type": "CPU"
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "notes": [
+    "Fixed hyperparameters, no test-fold tuning.",
+    "Descriptive out-of-fold metrics, not independent external validation.",
+    "Patient-level prediction CSVs are restricted; do not upload or share."
+  ],
+  "catboost_version": "1.2.10"
+}

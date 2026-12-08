@@ -1,0 +1,3 @@
+memory_model,input_variant,admissions,prediction_rows,avg_context_chars,summary_fallbacks,contexts_after_fallback,workers_this_phase,new_contexts_this_phase,wall_seconds_this_phase,new_contexts_per_second
+full_history,original,2,24,918.5,0,0,1,24,0.005,5288.091613
+sliding_window,original,2,24,405.12,0,0,1,24,0.004,5845.469245

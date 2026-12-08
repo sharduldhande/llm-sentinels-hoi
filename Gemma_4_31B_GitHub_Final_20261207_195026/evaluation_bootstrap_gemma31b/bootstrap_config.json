@@ -1,0 +1,44 @@
+{
+  "method": "nonparametric patient-cluster bootstrap, percentile 95% CI",
+  "n_bootstrap": 2000,
+  "seed": 42,
+  "thresholds": [
+    0.01,
+    0.02,
+    0.05,
+    0.5
+  ],
+  "llm_model": "google/gemma-4-31B-it",
+  "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+  "elapsed_seconds": 22.730175164993852,
+  "prediction_dirs": [
+    "predictions_baseline_gemma31b",
+    "predictions_mem0_gemma31b",
+    "predictions_letta_gemma31b",
+    "predictions_optmem_gemma31b",
+    "predictions_baseline_variants_gemma31b",
+    "predictions_mem0_reformatted_gemma31b",
+    "predictions_mem0_repeated_gemma31b",
+    "predictions_letta_reformatted_gemma31b",
+    "predictions_letta_repeated_gemma31b",
+    "predictions_optmem_reformatted_gemma31b",
+    "predictions_optmem_repeated_gemma31b",
+    "predictions_baseline_identical_gemma31b",
+    "predictions_mem0_identical_gemma31b",
+    "predictions_letta_identical_gemma31b",
+    "predictions_optmem_identical_gemma31b"
+  ],
+  "targets": "patient_histories/prediction_targets.csv",
+  "subgroups": "cleaned_labeled_sql/subgroups.csv",
+  "logistic_predictions": "evaluation_logistic_regression/logistic_predictions.csv",
+  "clinical_predictions": "evaluation_clinical_score_gemma31b/clinical_score_predictions.csv",
+  "notes": [
+    "Sample unique subject IDs uniformly with replacement within each matched cohort or subgroup; retain all their patient-days and admissions with multiplicity. The estimand is patient-day weighted, not patient weighted.",
+    "Paired differences are B minus A using identical bootstrap draws. Stability perturbations compare to original repeat 1; excess is perturbation minus identical-input variability, not causal adjustment.",
+    "Intervals are pointwise and descriptive; no multiple-comparison adjustment. Subgroups with fewer than 10 positive patients are flagged. No formal tests of subgroup interactions.",
+    "AUROC and AP undefined for draws lacking either class; omit those draws and suppress intervals with fewer than 90% valid draws (minimum 20).",
+    "Inference and model training are not repeated: intervals condition on observed predictions, fixed cross-validated logistic scores, eligibility and successful score availability. No full training or external generalization uncertainty.",
+    "Clinical comparator is a partial SOFA-derived lab score, not full SOFA. Clinical cohorts require both labs and valid prediction scores. Missing values never become zero.",
+    "Only aggregate files are written. Alert thresholds are exploratory, not clinically validated."
+  ]
+}

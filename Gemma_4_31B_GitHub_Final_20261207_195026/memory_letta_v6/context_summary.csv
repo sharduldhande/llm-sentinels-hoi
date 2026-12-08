@@ -1,0 +1,2 @@
+memory_model,input_variant,admissions,prediction_rows,avg_context_chars,summary_fallbacks,contexts_after_fallback,workers_this_phase,new_contexts_this_phase,wall_seconds_this_phase,new_contexts_per_second
+letta,original,1000,7202,891.66,44,396,4,1859,1216.077,1.528687

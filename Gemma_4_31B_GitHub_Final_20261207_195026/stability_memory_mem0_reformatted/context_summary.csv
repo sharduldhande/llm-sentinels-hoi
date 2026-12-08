@@ -1,0 +1,2 @@
+memory_model,input_variant,admissions,prediction_rows,avg_context_chars,summary_fallbacks,contexts_after_fallback,workers_this_phase,new_contexts_this_phase,wall_seconds_this_phase,new_contexts_per_second
+mem0,reformatted,1000,7202,672.84,0,0,2,5020,200.358,25.055108

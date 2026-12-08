@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="516.6pt" height="269.424pt" viewBox="0 0 516.6 269.424" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T17:52:04.797983</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 269.424 
+L 516.6 269.424 
+L 516.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 138.7764 56.164608 
+L 377.8236 56.164608 
+Q 384.8544 56.164608 384.8544 52.594272 
+L 384.8544 23.011488 
+Q 384.8544 19.441152 377.8236 19.441152 
+L 138.7764 19.441152 
+Q 131.7456 19.441152 131.7456 23.011488 
+L 131.7456 52.594272 
+Q 131.7456 56.164608 138.7764 56.164608 
+z
+" clip-path="url(#p78d909d7c9)" style="fill: #f1f5f7; stroke: #70838d; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.7764 114.820128 
+L 377.8236 114.820128 
+Q 384.8544 114.820128 384.8544 111.249792 
+L 384.8544 81.667008 
+Q 384.8544 78.096672 377.8236 78.096672 
+L 138.7764 78.096672 
+Q 131.7456 78.096672 131.7456 81.667008 
+L 131.7456 111.249792 
+Q 131.7456 114.820128 138.7764 114.820128 
+z
+" clip-path="url(#p78d909d7c9)" style="fill: #f1f5f7; stroke: #70838d; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.7814 195.152688 
+L 229.6746 195.152688 
+Q 236.7054 195.152688 236.7054 191.582352 
+L 236.7054 144.147888 
+Q 236.7054 140.577552 229.6746 140.577552 
+L 25.7814 140.577552 
+Q 18.7506 140.577552 18.7506 144.147888 
+L 18.7506 191.582352 
+Q 18.7506 195.152688 25.7814 195.152688 
+z
+" clip-path="url(#p78d909d7c9)" style="fill: #eaf2f6; stroke: #70838d; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 286.9254 195.152688 
+L 490.8186 195.152688 
+Q 497.8494 195.152688 497.8494 191.582352 
+L 497.8494 144.147888 
+Q 497.8494 140.577552 490.8186 140.577552 
+L 286.9254 140.577552 
+Q 279.8946 140.577552 279.8946 144.147888 
+L 279.8946 191.582352 
+Q 279.8946 195.152688 286.9254 195.152688 
+z
+" clip-path="url(#p78d909d7c9)" style="fill: #f7eee8; stroke: #70838d; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 78.5124 253.808208 
+L 438.0876 253.808208 
+Q 445.1184 253.808208 445.1184 250.237872 
+L 445.1184 218.104848 
+Q 445.1184 214.534512 438.0876 214.534512 
+L 78.5124 214.534512 
+Q 71.4816 214.534512 71.4816 218.104848 
+L 71.4816 250.237872 
+Q 71.4816 253.808208 78.5124 253.808208 
+z
+" clip-path="url(#p78d909d7c9)" style="fill: #f1f5f7; stroke: #70838d; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(180.344531 35.247302)">MIMIC-IV longitudinal observations</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(152.94375 45.325333)">First culture-confirmed hospital-onset infection</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 258.3 57.651916 
+Q 258.3 65.854438 258.3 72.827123 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 260.1 69.227123 
+L 258.3 72.827123 
+L 256.5 69.227123 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(208.466016 93.902822)">Daily prediction cutoff</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(150.684609 103.980853)">Next 24 h outcome; eligible at-risk patient-days</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 191.115118 114.952932 
+Q 155.347476 127.061796 120.744728 138.776294 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 124.731819 139.326847 
+L 120.744728 138.776294 
+L 123.577425 135.916953 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 325.484882 114.952932 
+Q 361.252524 127.061796 395.855272 138.776294 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 393.022575 135.916953 
+L 395.855272 138.776294 
+L 391.868181 139.326847 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(61.778391 155.231511)">Five memory representations</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(46.973391 165.309542)">Full history · Sliding window · Mem0</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(92.755969 175.387573)">Letta · OptMem</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(54.460969 185.465604)">Llama 3.2 3B and Gemma 4 31B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(338.986688 155.231511)">Predictive comparison</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(310.415203 165.309542)">Supervised and foundation models</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(340.852781 175.387573)">Four full-history LLMs</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(321.336141 185.465604)">Elapsed stay and partial SOFA</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 129.663358 196.409161 
+Q 162.879425 204.842946 194.903479 212.974071 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 191.857173 210.343478 
+L 194.903479 212.974071 
+L 190.97122 213.83276 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 386.936642 196.409161 
+Q 353.720575 204.842946 321.696521 212.974071 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 325.62878 213.83276 
+L 321.696521 212.974071 
+L 324.742827 210.343478 
+" style="fill: none; stroke: #687983; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(152.258203 231.615782)">Matched evaluation • patient-cluster bootstrap</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(129.884063 241.693813)">Discrimination, efficiency, stability and screening budget</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p78d909d7c9">
+   <rect x="7.2" y="7.2" width="502.2" height="255.024"/>
+  </clipPath>
+ </defs>
+</svg>

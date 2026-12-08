@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+feedforward_nn,6254,990,51,0.008154780940198274,0.6791843288984141,0.015891073206719453

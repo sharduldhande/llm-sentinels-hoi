@@ -1,0 +1,2 @@
+model,n_days,n_patients,positives,prevalence,auroc,auprc_average_precision
+autoencoder_knn,6254,990,51,0.008154780940198274,0.5665727841999286,0.010054699690140629

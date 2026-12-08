@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "script_sha256": "4feddeafbe1597b0c996fc4e5b08921b58a9623975400a14068b42a11e92cec1",
+  "logistic_script_sha256": "a26685a28cfc83e913ef85cd96f6b1ab4e95df04b49e11ad8526f1e6856ad2b3",
+  "input_sha256": {
+    "patient_daily.csv": "d35cfd5a7b683a526eb3f79d938d701a7525910124153bfa2d97132ddaba51f4",
+    "infection_labels.csv": "10f7f164ae891810249b3c7102f86917b22d5c1327ba157b3251f2d523e46e3d"
+  },
+  "logistic_predictions_sha256": "4061bb821aac5e657540690d75d553c994b66162af73cb33d79119883e51ca58",
+  "folds": 5,
+  "seed": 42,
+  "epochs": 20,
+  "device": "cpu",
+  "threads": 4,
+  "excluded_short_followup": 948,
+  "features": [
+    "age",
+    "hospital_day",
+    "wbc",
+    "neutrophils_pct",
+    "crp",
+    "lactate",
+    "creatinine",
+    "glucose",
+    "platelets",
+    "hemoglobin",
+    "sodium",
+    "bicarbonate",
+    "gender"
+  ],
+  "notes": [
+    "Same held-out patients and folds verified against the existing LR predictions.",
+    "No hyperparameter search; fixed settings. Neural nets use unweighted binary cross entropy, autoencoder uses reconstruction loss.",
+    "GRU sees only chronological eligible prefixes, never future data.",
+    "Length of stay uses elapsed hospital-day index; its risk score is not an infection probability.",
+    "No external validation or calibration. Keep patient-level outputs restricted."
+  ]
+}

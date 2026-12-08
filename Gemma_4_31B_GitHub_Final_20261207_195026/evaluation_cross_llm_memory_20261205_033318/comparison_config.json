@@ -1,0 +1,168 @@
+{
+  "llama": {
+    "settings": {
+      "llm_model": "llama3.2:3b",
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      },
+      "backend": null,
+      "model_identity": null,
+      "thinking": null,
+      "top_p": null,
+      "context_budget_method": null
+    },
+    "prediction_dirs": [
+      "predictions_baseline_3b",
+      "predictions_mem0_3b",
+      "predictions_letta_3b",
+      "predictions_optmem_3b",
+      "predictions_stability_variants_3b",
+      "predictions_stability_identical_3b"
+    ]
+  },
+  "gemma": {
+    "settings": {
+      "llm_model": "google/gemma-4-31B-it",
+      "model_digest": "99ce48e6f818843a48b0cedbdd557a745895c7b5a4808b66644e3d4004d0b89e",
+      "seed": 42,
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "num_predict": 128,
+      "system_prompt": "You are a research prediction model. Use only the supplied observations available before the current prediction cutoff. Estimate the probability of a first culture-confirmed hospital-onset infection beginning in the next 24 hours, assuming the patient is currently at risk. Missing laboratory measurements are unknown, not normal or zero. Do not invent measurements or diagnoses. Return only a JSON object with infection_probability, a numeric value between 0 and 1. Do not include explanations.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "infection_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "infection_probability"
+        ],
+        "additionalProperties": false
+      },
+      "backend": "vllm",
+      "model_identity": {
+        "backend": "vllm",
+        "model": "google/gemma-4-31B-it",
+        "root": "google/gemma-4-31B-it",
+        "revision": null,
+        "revision_verified_from_snapshot_path": false,
+        "vllm_version": "0.34.0",
+        "max_model_len": 8192,
+        "thinking": false,
+        "digest_kind": "deployment_metadata_sha256_not_weight_hash"
+      },
+      "thinking": false,
+      "top_p": 1.0,
+      "context_budget_method": "server_chat_tokenizer"
+    },
+    "prediction_dirs": [
+      "predictions_baseline_gemma31b",
+      "predictions_mem0_gemma31b",
+      "predictions_letta_gemma31b",
+      "predictions_optmem_gemma31b",
+      "predictions_baseline_variants_gemma31b",
+      "predictions_mem0_reformatted_gemma31b",
+      "predictions_mem0_repeated_gemma31b",
+      "predictions_letta_reformatted_gemma31b",
+      "predictions_letta_repeated_gemma31b",
+      "predictions_optmem_reformatted_gemma31b",
+      "predictions_optmem_repeated_gemma31b",
+      "predictions_baseline_identical_gemma31b",
+      "predictions_mem0_identical_gemma31b",
+      "predictions_letta_identical_gemma31b",
+      "predictions_optmem_identical_gemma31b"
+    ]
+  },
+  "context_hash_matches": {
+    "full_history__original": true,
+    "full_history__reformatted": false,
+    "full_history__repeated": false,
+    "sliding_window__original": true,
+    "sliding_window__reformatted": false,
+    "sliding_window__repeated": false,
+    "mem0__original": true,
+    "mem0__reformatted": true,
+    "mem0__repeated": true,
+    "letta__original": true,
+    "letta__reformatted": true,
+    "letta__repeated": true,
+    "optmem__original": true,
+    "optmem__reformatted": true,
+    "optmem__repeated": true
+  },
+  "context_hashes": {
+    "llama": {
+      "full_history__original.jsonl": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357",
+      "sliding_window__original.jsonl": "7d72733c7c181ef33031e57ae80ac5947280c2727eb6d5b7fb82a128336973ce",
+      "mem0__original.jsonl": "7497ccd205e66b726c959ff2754946766de12fa9b306c479eaca977ff5201489",
+      "letta__original.jsonl": "7479611322cc07d36ff596d6d87c6a7801ec001087356694566759b753f8f047",
+      "optmem__original.jsonl": "399ca59dc8b1d857b43246485b48ad4a95d8ffe98fccba21edbcff139d55aefd",
+      "full_history__reformatted.jsonl": "43da4ac12d80488d40f78a4719d509937cd82d0a052e7605010b792e5b41b705",
+      "full_history__repeated.jsonl": "a830a1db879df4b4defc89dcf5c6c7b26b6c9dd7ad5f8f83f0c7b01c97bb54bf",
+      "sliding_window__reformatted.jsonl": "88b870ebb8cccd75cd804f239ac0775db15a51c8d4350a6f2bd0479311c64335",
+      "sliding_window__repeated.jsonl": "9e4f2f85b33898fb24518b64a9a368bf793d81fd07710605c0ac696fc50c8447",
+      "mem0__reformatted.jsonl": "62f1065c959686f2029ecdd6935dd02e1fd3b716cdc0beaf308b5ef3da1d46a0",
+      "mem0__repeated.jsonl": "4e53c83b17ff4ce2ce11e8a3b88cf7a1c83357eb8ad8a2e4d548ed092bb44d3b",
+      "letta__reformatted.jsonl": "81a387524223edaea6ca669ed95bd6b37fd768d13c3b6d69821472d0371fa98b",
+      "letta__repeated.jsonl": "2b06b2fc2211a6cec32e666941099fcd6df4eb48f72c52ba23f515060cc909a0",
+      "optmem__reformatted.jsonl": "76ca264e6597d3003a5f30d30b387694dc86ff8dce5a2b6f5a6c3e0baa4df34b",
+      "optmem__repeated.jsonl": "7913d129eb7930dfc9f9e7a31dc0987a56eb5d7e1f682aa37f8238db64585dcd"
+    },
+    "gemma": {
+      "full_history__original.jsonl": "8757beebbea4e6a48be2f8b77a029dfa405cfd2896dee7a535bc31d6cee8f357",
+      "sliding_window__original.jsonl": "7d72733c7c181ef33031e57ae80ac5947280c2727eb6d5b7fb82a128336973ce",
+      "mem0__original.jsonl": "7497ccd205e66b726c959ff2754946766de12fa9b306c479eaca977ff5201489",
+      "letta__original.jsonl": "7479611322cc07d36ff596d6d87c6a7801ec001087356694566759b753f8f047",
+      "optmem__original.jsonl": "399ca59dc8b1d857b43246485b48ad4a95d8ffe98fccba21edbcff139d55aefd",
+      "full_history__reformatted.jsonl": "53eed0cf86dbc5793f29147051945104f21d8da3ee85740ab9d6ff9cb79a19e7",
+      "full_history__repeated.jsonl": "7ecd86d0ba9a1184efb67899968f6c1c13563de77ba1279348181622b23ce195",
+      "sliding_window__reformatted.jsonl": "1b50f2160f6595ad72871b68e165ba50fd1ba76f0e8640deb84a660331f3e4fd",
+      "sliding_window__repeated.jsonl": "ffc7082a25d1cbd58e0012ca6749402c94993a0b866939aad57fd435f620f643",
+      "mem0__reformatted.jsonl": "62f1065c959686f2029ecdd6935dd02e1fd3b716cdc0beaf308b5ef3da1d46a0",
+      "mem0__repeated.jsonl": "4e53c83b17ff4ce2ce11e8a3b88cf7a1c83357eb8ad8a2e4d548ed092bb44d3b",
+      "letta__reformatted.jsonl": "81a387524223edaea6ca669ed95bd6b37fd768d13c3b6d69821472d0371fa98b",
+      "letta__repeated.jsonl": "2b06b2fc2211a6cec32e666941099fcd6df4eb48f72c52ba23f515060cc909a0",
+      "optmem__reformatted.jsonl": "76ca264e6597d3003a5f30d30b387694dc86ff8dce5a2b6f5a6c3e0baa4df34b",
+      "optmem__repeated.jsonl": "7913d129eb7930dfc9f9e7a31dc0987a56eb5d7e1f682aa37f8238db64585dcd"
+    }
+  },
+  "shared_settings_match": {
+    "seed": true,
+    "temperature": true,
+    "num_ctx": true,
+    "num_predict": true,
+    "system_prompt": true,
+    "schema": true
+  },
+  "n_bootstrap": 2000,
+  "seed": 42,
+  "notes": [
+    "Same patient-day keys and same bootstrap patient weights within each cohort. All 10 original configurations matched; all 40 configurations matched for stability. Temporal pairs are adjacent eligible days within the same admission, matched across all 10 original configurations.",
+    "Paired intervals conditional on saved predictions; no refitting, exploratory, unadjusted for multiple testing.",
+    "Context hashes and settings reported, not proof of controlled size-only comparison; different tokenizers/backends and memory construction provenance may differ.",
+    "Efficiency includes recorded memory construction costs when complete, not necessarily new work; runtime depends on hardware.",
+    "Temporal variation may be legitimate; stable measured labs are not proof of clinical stability. Alert thresholds exploratory, not validated.",
+    "Subgroup scores descriptive only, omitted below ten positive patients. No causal or clinical deployment claims. Aggregate output only; review data-use and small cell restrictions before export."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "models": [
+    "full_history",
+    "sliding_window"
+  ],
+  "variants": [
+    "original"
+  ],
+  "max_admissions": 0,
+  "window": 3,
+  "top_k": 3,
+  "ollama_url": "http://127.0.0.1:11434",
+  "backend": "vllm",
+  "vllm_url": "http://127.0.0.1:8000",
+  "model_revision": null,
+  "embedding_url": null,
+  "llm_model": "google/gemma-4-31B-it",
+  "embedding_model": "nomic-embed-text",
+  "embedding_dims": 768,
+  "mem0_infer": false,
+  "letta_url": "http://127.0.0.1:8283",
+  "letta_model": null,
+  "letta_embedding": null,
+  "core_bytes": 1200,
+  "wake_lines": 8,
+  "confirm_local_services": false,
+  "self_test": false,
+  "optmem_memo": null,
+  "history_sha256": "f04d84508ee227cf0974f2ab04e3db36009c45589600f3b907486496d139870f",
+  "script_version": "8",
+  "run_settings": {
+    "models": [
+      "full_history",
+      "sliding_window"
+    ],
+    "variants": [
+      "original"
+    ],
+    "max_admissions": 0,
+    "window": 3,
+    "top_k": 3,
+    "ollama_url": "http://127.0.0.1:11434",
+    "backend": "vllm",
+    "vllm_url": "http://127.0.0.1:8000",
+    "model_revision": null,
+    "embedding_url": null,
+    "llm_model": "google/gemma-4-31B-it",
+    "embedding_model": "nomic-embed-text",
+    "embedding_dims": 768,
+    "mem0_infer": false,
+    "letta_url": "http://127.0.0.1:8283",
+    "letta_model": null,
+    "letta_embedding": null,
+    "core_bytes": 1200,
+    "wake_lines": 8,
+    "confirm_local_services": false,
+    "self_test": false,
+    "optmem_memo": null,
+    "history_sha256": "f04d84508ee227cf0974f2ab04e3db36009c45589600f3b907486496d139870f",
+    "script_version": "8"
+  },
+  "runtime_sessions": [
+    {
+      "started_at": "2026-12-02T16:22:42.389440-05:00",
+      "workers": 1,
+      "core_read_mode": "readback",
+      "configurations": [
+        {
+          "memory_model": "full_history",
+          "input_variant": "original",
+          "starting_admissions": 0,
+          "starting_contexts": 0,
+          "committed_admissions": 2,
+          "committed_contexts": 24,
+          "status": "complete",
+          "wall_seconds": 0.005,
+          "new_contexts": 24,
+          "new_admissions": 2,
+          "new_contexts_per_second": 5288.091613
+        },
+        {
+          "memory_model": "sliding_window",
+          "input_variant": "original",
+          "starting_admissions": 0,
+          "starting_contexts": 0,
+          "committed_admissions": 2,
+          "committed_contexts": 24,
+          "status": "complete",
+          "wall_seconds": 0.004,
+          "new_contexts": 24,
+          "new_admissions": 2,
+          "new_contexts_per_second": 5845.469245
+        }
+      ],
+      "status": "complete"
+    }
+  ]
+}

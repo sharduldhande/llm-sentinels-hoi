@@ -1,0 +1,5 @@
+cohort,n_days,n_patients,positives,positive_patients,prevalence,n_admissions,eligible_days_before_matching,eligible_positives_before_matching
+original,6008,990,51,51,0.008488681758,1000,6254,51
+global_stability,5962,990,51,51,0.008554176451,1000,6254,51
+clinical_original,4651,840,49,49,0.01053536874,850,6254,51
+clinical_global_stability,4605,840,49,49,0.01064060803,850,6254,51
