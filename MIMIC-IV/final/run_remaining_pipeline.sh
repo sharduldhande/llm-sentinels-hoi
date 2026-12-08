@@ -4,8 +4,8 @@
 set -euo pipefail
 umask 077
 
-cd ~/cse8803epi/Gemma_4_31B
-source ~/scratch/environments/epi_env/bin/activate
+cd "$(dirname "$0")"
+# Activate your Python environment (see requirements) before running.
 
 export OMP_NUM_THREADS=4
 export MKL_NUM_THREADS=4

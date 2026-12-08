@@ -6,15 +6,33 @@ Authors: Shardul Dhande and Ji Hong Cha.
 
 The project asks how agent memory (full history, sliding windows, retrieval, and the memory products
 Mem0, Letta, cognee and OptMem) affects an LLM's daily prediction of hospital-onset infection (HOI).
-It was carried out on two databases, each in its own folder with its own README:
+It was carried out on two databases, each in its own folder with its own README.
 
-| Folder | Database | What it holds |
+## Repository layout
+
+```
+README.md      this file: overview, layout, shared label SQL
+docs/          project webpage (index.html)
+sql/           shared HOI label scripts for MIMIC-IV and MIMIC-III (BigQuery)
+MIMIC-IV/      Ji Hong Cha's study
+  final/         Llama 3.2 3B + Gemma 4 31B, memory configs, stability, baselines (results in the paper)
+  initial_3b/    earlier Llama 3.2 3B-only release, superseded by final/
+MIMIC-III/     Shardul Dhande's study
+  memory_study/  memory under fixed token budgets (Llama 3.1 8B/70B, MedGemma, Nemotron),
+                 Mem0, Letta and cognee, whole-cohort tabular baselines, tests
+  sql_cohort/    cohort summary queries
+```
+
+| Folder | Database | Start here |
 |---|---|---|
-| [`MIMIC-IV/`](MIMIC-IV/README.md) | MIMIC-IV | LLM memory configurations with Llama 3.2 3B and Gemma 4 31B, stability experiments, and trained baselines |
-| [`MIMIC-III/`](MIMIC-III/README.md) | MIMIC-III (with clinical notes) | Memory under fixed token budgets with Llama 3.1 8B and 70B, MedGemma and Nemotron, the memory products Mem0, Letta and cognee, and whole-cohort tabular baselines |
+| [`MIMIC-IV/`](MIMIC-IV/README.md) | MIMIC-IV v3.1 | [`MIMIC-IV/final/README_GEMMA31B.md`](MIMIC-IV/final/README_GEMMA31B.md) |
+| [`MIMIC-III/`](MIMIC-III/README.md) | MIMIC-III v1.4 (with clinical notes) | [`MIMIC-III/README.md`](MIMIC-III/README.md) |
 | [`sql/`](#sql-scripts-sql) | both | The shared HOI label definitions (below) |
 
-This repo is for code and aggregate results only. No MIMIC data belongs here: under the PhysioNet
+Both studies run language models locally (vLLM on one large GPU, e.g. an H100); no patient data is
+sent to a hosted API.
+
+This repo holds code and aggregate results only. It contains no MIMIC data: under the PhysioNet
 data use agreement, patient-level rows stay in BigQuery or on the machine that runs the study.
 
 ## SQL scripts (`sql/`)

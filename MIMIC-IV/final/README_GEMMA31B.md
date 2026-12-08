@@ -5,8 +5,8 @@ Replace the seven corresponding Python scripts in your project with the files in
 ## 1. Server (terminal 1, allocated H200)
 
 ```bash
-source ~/scratch/environments/epi_env/bin/activate
-export HF_HOME="$HOME/scratch/huggingface"
+source .venv/bin/activate  # your Python environment
+export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 export HF_HUB_DISABLE_TELEMETRY=1
 export VLLM_NO_USAGE_STATS=1
 nvidia-smi
@@ -22,8 +22,8 @@ Use a compatible Gemma-4 vLLM build. For reproducibility, download a particular 
 ## 2. Check the environment (terminal 2, same compute node)
 
 ```bash
-source ~/scratch/environments/epi_env/bin/activate
-cd ~/EPI_Project # change to your actual directory
+source .venv/bin/activate  # your Python environment
+cd MIMIC-IV/final
 curl --fail http://127.0.0.1:8000/v1/models
 python test_local_vllm.py
 python run_predictions.py --self-test

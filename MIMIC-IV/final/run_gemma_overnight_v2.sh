@@ -22,9 +22,9 @@ if [[ ${1:-} != --inside ]]; then
     exit "$rc"
 fi
 set -e
-cd "$HOME/cse8803epi/Gemma_4_31B"
-source "$HOME/scratch/environments/epi_env/bin/activate"
-export HF_HOME="$HOME/scratch/huggingface"
+cd "$(dirname "$0")"
+# Activate your Python environment (see requirements) before running.
+export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 export HF_HUB_DISABLE_TELEMETRY=1 VLLM_NO_USAGE_STATS=1 VLLM_LOG_STATS_INTERVAL=5
 export PYTHONUNBUFFERED=1 MPLBACKEND=Agg
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
