@@ -4,6 +4,8 @@ Code for the CSE 8803 EPI course project (Georgia Tech, Fall 2026):
 **Self-Consistency and Memory Efficiency over Long Patient Contexts: HOI Surveillance.**
 Authors: Shardul Dhande and Ji Hong Cha.
 
+Paper: [`docs/paper.pdf`](docs/paper.pdf).
+
 The project asks how agent memory (full history, sliding windows, retrieval, and the memory products
 Mem0, Letta, cognee and OptMem) affects an LLM's daily prediction of hospital-onset infection (HOI).
 It was carried out on two databases, each in its own folder with its own README.
@@ -12,7 +14,7 @@ It was carried out on two databases, each in its own folder with its own README.
 
 ```
 README.md      this file: overview, layout, shared label SQL
-docs/          project webpage (index.html)
+docs/          project webpage (index.html) and the final report (paper.pdf)
 sql/           shared HOI label scripts for MIMIC-IV and MIMIC-III (BigQuery)
 MIMIC-IV/      Ji Hong Cha's study
   final/         Llama 3.2 3B + Gemma 4 31B, memory configs, stability, baselines (results in the paper)
