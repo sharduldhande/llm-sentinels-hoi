@@ -3,42 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CSE 8803 EPI research project on reliable and efficient hospital-onset infection surveillance with large language models.">
-<title>Hospital-Onset Infection Surveillance | CSE 8803 EPI</title>
+<meta name="description" content="Poster and paper for a CSE 8803 EPI research project: can LLMs support reliable and efficient hospital-onset infection surveillance?">
+<title>Hospital-Onset Infection Surveillance with LLMs | CSE 8803 EPI</title>
 <style>
-:root{--navy:#14243b;--gold:#b3a369;--ink:#263447;--muted:#526175;--line:#dbe2e8;--paper:#fff;--bg:#f5f7fa}*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}.wrap{max-width:1000px;margin:auto;padding:0 26px}header{background:var(--navy);color:white;border-top:6px solid var(--gold);padding:55px 0 48px}.eyebrow{font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#e4d6a7;margin:0 0 18px}h1{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.12;letter-spacing:-.035em;max-width:850px;margin:0 0 14px}.subtitle{font-size:clamp(1.02rem,2.1vw,1.28rem);color:#dce4ee;margin:0 0 20px}.affil{color:#c4d0e1;margin:0;font-size:.95rem}.authors{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px}.author{display:flex;align-items:center;gap:10px;font-weight:650}.avatar{width:60px;height:60px;flex:none;background:#33465f;border:1px solid #8593a8;border-radius:50%;display:grid;place-items:center;font-size:.8rem;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.author small{display:block;font-weight:500;font-size:.85rem;color:#c4d0e1}main{padding:30px 0 46px}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:25px 28px;margin-bottom:18px}h2{font-size:1.38rem;letter-spacing:-.02em;color:var(--navy);margin:0 0 12px}p{margin:0 0 12px}p:last-child{margin-bottom:0}.downloads{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:white;border-radius:7px;text-decoration:none;padding:12px 16px;font-weight:650}.button.secondary{background:white;border:1px solid #8796a8;color:var(--navy)}.button:hover,.button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.caption{font-size:.9rem;color:var(--muted);margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.metric{background:#f4f6f8;border:1px solid var(--line);border-radius:8px;padding:15px}.metric strong{font-size:1.65rem;display:block;line-height:1.2;color:var(--navy);font-variant-numeric:tabular-nums}.metric span{font-size:.84rem;color:var(--muted);display:block;margin-top:7px}.result{border-left:3px solid var(--gold);padding-left:14px;margin:18px 0}.result h3{margin:0 0 4px;font-size:1.05rem;color:var(--navy)}.result p{margin:0}footer{padding:0 0 36px;font-size:.85rem;color:var(--muted)}@media(max-width:620px){.wrap{padding:0 16px}header{padding:36px 0}section{padding:20px}.metrics{grid-template-columns:1fr}.downloads{flex-direction:column}.button{justify-content:center}} 
+:root{--navy:#003057;--navy2:#14243b;--gold:#b3a369;--gold-soft:#f8f6ec;--ink:#202b33;--muted:#526170;--line:#d2d8da;--bg:#f4f6f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{background:var(--navy);color:#fff;border-bottom:8px solid var(--gold)}
+.top{padding:46px 0 40px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e4d6a7;margin:0 0 14px}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.1;letter-spacing:-.03em;max-width:900px;margin:0 0 22px}
+.authors{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 28px}
+.author{display:flex;align-items:center;gap:10px;font-weight:650;color:#e9dcb0}
+.author img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8593a8}
+.author small{display:block;font-weight:500;font-size:.84rem;color:#c4d0e1}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:7px;font-weight:650;text-decoration:none;background:var(--gold);color:var(--navy2)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #8a9bb2}
+.btn:hover,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding:34px 0 10px}
+h2{font-size:1.5rem;letter-spacing:-.02em;color:var(--navy);margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 18px}
+.poster-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.poster-frame{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.poster-frame img{display:block;width:100%;height:auto;border-radius:4px}
+.poster-frame figcaption{font-size:.86rem;color:var(--muted);padding:10px 4px 2px}
+aside{position:sticky;top:18px;display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.card h3{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.data{display:grid;gap:10px}
+.data div{background:#f2f3f3;border-radius:6px;padding:10px 12px;font-size:.92rem}
+.data strong{display:block;color:var(--navy)}
+ol.take{margin:0;padding-left:1.2em}
+ol.take li{margin:0 0 8px}
+.limits{font-size:.86rem;color:var(--muted)}
+.panels{margin-top:46px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 20px}
+.panel .num{font-weight:800;color:var(--gold);margin-right:8px}
+.panel h3{font-size:1.3rem;color:var(--navy);margin:0 0 6px;letter-spacing:-.01em}
+.panel p{margin:0 0 14px;max-width:880px}
+.panel img{display:block;width:100%;height:auto;border-top:1px solid var(--line);padding-top:14px}
+.ext{border-left:4px solid var(--gold);background:var(--gold-soft);padding:12px 16px;border-radius:0 6px 6px 0;margin:0 0 14px;font-size:.95rem}
+footer{padding:16px 0 40px;font-size:.86rem;color:var(--muted)}
+footer p{margin:0 0 6px}
+@media(max-width:900px){.poster-grid{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:560px){.wrap{padding:0 16px}.top{padding:32px 0 28px}.actions{flex-direction:column}.btn{justify-content:center}.panel{padding:18px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<p class="eyebrow">Georgia Institute of Technology · CSE 8803 EPI · Fall 2026</p>
-<h1>Can LLMs Support Reliable and Efficient Hospital-Onset Infection Surveillance?</h1>
-<p class="subtitle">Self-Consistency and Memory Efficiency over Long Patient Contexts</p>
+<header><div class="wrap top">
+<p class="eyebrow">Georgia Institute of Technology · CSE 8803 EPI · Fall 2026 · Prof. B. Aditya Prakash</p>
+<h1>Can LLMs support reliable and efficient hospital-onset infection surveillance?</h1>
 <div class="authors">
-<div class="author"><span class="avatar"><img src="shardul.jpg" alt="Shardul Dhande"></span><span>Shardul Dhande<small>MS Computer Science</small></span></div>
-<div class="author"><span class="avatar"><img src="ji-hong.jpg" alt="Ji Hong Cha"></span><span>Ji Hong Cha<small>MS Analytics</small></span></div>
+<div class="author"><img src="shardul.jpg" alt="Shardul Dhande"><span>Shardul Dhande<small>MS Computer Science</small></span></div>
+<div class="author"><img src="ji-hong.jpg" alt="Ji Hong Cha"><span>Ji Hong Cha<small>MS Analytics</small></span></div>
 </div>
+<div class="actions">
+<a class="btn" href="poster.pdf">Poster (PDF)</a>
+<a class="btn ghost" href="paper.pdf">Paper (PDF)</a>
+<a class="btn ghost" href="https://github.com/sharduldhande/llm-sentinels-hoi">Code on GitHub</a>
+<a class="btn ghost" href="https://gtvault-my.sharepoint.com/:f:/g/personal/sdhande3_gatech_edu/IgDXmIgsJTdcQqehJQ9Q2RkWAYODu31AW0VKRqPg121Xgdc?e=zdtByZ" target="_blank" rel="noopener">Software archive</a>
 </div>
 </div></header>
+
 <main class="wrap">
-<section aria-labelledby="materials"><h2 id="materials">Project materials</h2><div class="downloads">
-<a class="button" href="paper.pdf">Research paper (PDF) <span aria-hidden="true">↗</span></a>
-<a class="button secondary" href="https://gtvault-my.sharepoint.com/:f:/g/personal/sdhande3_gatech_edu/IgDXmIgsJTdcQqehJQ9Q2RkWAYODu31AW0VKRqPg121Xgdc?e=zdtByZ" target="_blank" rel="noopener">Software archive (.tar.gz, OneDrive) <span aria-hidden="true">↗</span></a>
-<a class="button secondary" href="poster.pdf">Research poster (PDF) ↗</a>
-<!-- Optional: add a link to the public, reviewed software repository. -->
-</div><p class="caption">Final report, December 2026.</p></section>
-<section><h2>Project overview</h2>
-<p>Hospital-onset infections are a major surveillance challenge because clinical information accumulates over time and early signals can be difficult to identify. This project examines whether large language models (LLMs) can support infection surveillance while making efficient use of longitudinal patient histories.</p>
-<p>Using separate retrospective experiments on MIMIC-III and MIMIC-IV, we investigate predictive performance, memory efficiency, and prediction consistency. In the MIMIC-IV experiment, we evaluate next-24-hour infection prediction with Llama 3.2 3B and Gemma 4 31B under five memory strategies: Full History, Sliding Window, Mem0, Letta, and OptMem. Conventional predictive models provide comparison baselines.</p>
+<section aria-labelledby="poster">
+<h2 id="poster">The poster</h2>
+<p class="lede">Two retrospective studies, one on MIMIC-III and one on MIMIC-IV, asking whether zero-shot LLMs can watch inpatients for a first hospital-onset infection in the next 24 hours.</p>
+<div class="poster-grid">
+<figure class="poster-frame" style="margin:0">
+<a href="poster.pdf"><img src="img/poster.png" width="1856" height="2784" alt="Research poster with three sections: predictive effectiveness, memory and token cost, and score stability, each split into a MIMIC-III and a MIMIC-IV panel, followed by four takeaways."></a>
+<figcaption>Click the poster for the full-resolution PDF (24 × 36 in).</figcaption>
+</figure>
+<aside>
+<div class="card">
+<h3>Research problem</h3>
+<p>Daily surveillance must detect new infections without noisy score swings or reprocessing the same patient history each day. We test discrimination, whether memory helps, token cost, and score stability over time.</p>
+</div>
+<div class="card data">
+<div><strong>MIMIC-III v1.4 · clinical notes + structured EHR</strong>200 admissions · 445 primary days · 82 positive days. Outcome-enriched sample with weighted evaluation; today-only and history contexts at 1K / 4K / 16K tokens.</div>
+<div><strong>MIMIC-IV v3.1 · structured EHR-derived text</strong>1,000 admissions · 6,008 common days · 51 positive days. Ten labs and demographics; five memory configurations; patient-disjoint supervised baselines.</div>
+</div>
+<div class="card">
+<h3>Takeaways</h3>
+<ol class="take">
+<li>Zero-shot LLMs match bedside scores (AUROC 0.56–0.65 vs 0.55–0.57) but trail models trained on the full cohort (0.76).</li>
+<li>Memory helped the two largest LLMs most (+0.065, +0.083 AUROC; intervals include zero); a sliding window cut tokens 45–46%.</li>
+<li>Scores are unstable: Llama 70B's today-only scores track prompt length, and reformatting the same data moved scores more than a rerun did.</li>
+<li>Other patients' records with known outcomes did not help Llama 70B + Mem0 (0.668 → 0.580), and flipping those outcomes barely mattered.</li>
+</ol>
+<p class="limits" style="margin-top:10px">Limitations: few infection days (82 and 51); best setups were chosen after the fact; the two studies use different labels and cohorts, so results are not pooled.</p>
+</div>
+</aside>
+</div>
 </section>
-<section><h2>Key results</h2>
-<div class="metrics"><div class="metric"><strong>6,008</strong><span>Matched patient-days (MIMIC-IV)</span></div><div class="metric"><strong>45–46%</strong><span>Token savings with Sliding Window</span></div><div class="metric"><strong>0.700</strong><span>CatBoost AUROC (MIMIC-IV)</span></div></div>
-<div class="result"><h3>Predictive effectiveness</h3><p>Conventional predictive models remained competitive. On the outcome-enriched MIMIC-III evaluation set (445 patient-days, 82 positive days), TabPFN-3.5 trained on the full cohort achieved an AUROC of 0.762, compared with 0.668 for the strongest reported LLM-memory configuration. On 6,008 matched MIMIC-IV patient-days (51 positive days), CatBoost achieved the highest observed AUROC of 0.700, while Random Forest achieved the highest average precision of 0.0243 among the 16 primary predictors.</p></div>
-<div class="result"><h3>Memory efficiency and consistency</h3><p>Sliding Window reduced total accounted LLM tokens by 45.1–46.4% relative to Full History. The effect on discrimination was model-dependent: it improved Llama performance relative to Full History but reduced Gemma performance. Reformatting and duplicating equivalent observations increased score variability beyond identical-input reruns in all ten tested LLM-memory configurations. Across 5,008 consecutive-day pairs, smaller score changes did not necessarily indicate better discrimination. This highlights the need to evaluate efficiency together with predictive reliability.</p></div>
-<div class="result"><h3>Interpretation</h3><p>The experiments identify trade-offs between prediction quality and computational efficiency. The results motivate further investigation of LLM-assisted surveillance rather than establishing that LLMs are ready for clinical deployment.</p></div>
-<p class="caption">The MIMIC-III and MIMIC-IV experiments use distinct cohorts and evaluation settings; their results should not be interpreted as a pooled, head-to-head comparison.</p>
+
+<section class="panels" aria-labelledby="walk">
+<h2 id="walk">The poster, panel by panel</h2>
+<p class="lede">Each section pairs a MIMIC-III panel (A) with a MIMIC-IV panel (B).</p>
+
+<article class="panel">
+<h3><span class="num">01</span>Can zero-shot LLMs act as infection sentinels?</h3>
+<p>The best LLM setups sit level with XGBoost trained on 200 admissions and above bedside scores such as NEWS, SOFA and SIRS, though the intervals overlap. Labeled data decides the top: trained models lead only when they see the full cohort. MIMIC-IV shows the same pattern on structured labs alone.</p>
+<img src="img/q1.png" width="2412" height="856" loading="lazy" alt="Section 01: AUROC bars for trained models, LLMs and bedside scores on MIMIC-III (left) and MIMIC-IV (right), with the MIMIC-IV label-sensitivity extension.">
+</article>
+
+<article class="panel">
+<h3><span class="num">02</span>Does memory improve AUROC and save tokens?</h3>
+<p>Memory pays off only for models large enough to use it, and every best setup uses the 1K budget, so a few top-ranked memories carry the signal. Shorter prompts are not cheaper overall: memory products that write summaries spend more tokens than they save. In the MIMIC-IV extension, reassessing every two days instead of daily used about 41% fewer tokens.</p>
+<img src="img/q2.png" width="2412" height="898" loading="lazy" alt="Section 02: today-only versus best-memory AUROC for five MIMIC-III LLMs (left) and net token savings by memory method for two MIMIC-IV LLMs (right), with the selective-reassessment extension.">
+</article>
+
+<article class="panel">
+<h3><span class="num">03</span>What drives the scores, and do they stay stable?</h3>
+<p>Surrogate decision trees show what drives Llama 70B's score. With today's record only, the score splits first, and again, on prompt length: longer records score higher. With Mem0 memory, no small tree reproduces the score, and the splits move to glucose and white cell count. On MIMIC-IV, rewriting the same data changed scores more than a plain rerun did.</p>
+<img src="img/q3.png" width="2412" height="781" loading="lazy" alt="Section 03: two surrogate decision trees for Llama 70B scores, today-only and Mem0 (left), and mean absolute daily score change on MIMIC-IV (right), with the patient-memory and stability extension.">
+</article>
 </section>
 </main>
-<footer class="wrap">Course research project · CSE 8803 EPI · Georgia Institute of Technology · Fall 2026</footer>
+
+<footer class="wrap">
+<p>No MIMIC data is published here. Under the PhysioNet data use agreement, patient-level records stayed in BigQuery and on the machines that ran the models; this site and the code repository hold code and aggregate results only.</p>
+<p>Course research project · CSE 8803 EPI · Georgia Institute of Technology · Fall 2026</p>
+</footer>
 </body>
 </html>
