@@ -75,6 +75,13 @@ memory_study/
     full_features.py,       whole-cohort tabular comparison (XGBoost, Nori, TabPFN)
     tabular_gpu.py
     synth.py                synthetic patients with the real schema (used by the tests)
+    icl.py                  reference cases from other patients: builds and audits prompts with four
+                            similar patients' records and known outcomes ahead of the patient's own
+                            (one-day or Mem0 records; true, flipped or removed outcomes; random
+                            patients); run `python -m memstudy.icl --help`, then score with
+                            run_scoring.py --from-prompts
+    cart_surrogate.py       surrogate decision trees (CART) fit to an LLM's scores: held-out fidelity,
+                            first-split stability over patient bootstraps
   analysis/                 evaluation scripts for the later models and the clinical-score,
                             device-rule and alert-rate comparisons
   tests/                    pytest suite, synthetic data only

@@ -467,6 +467,21 @@ class SavedMemory(Condition):
         return chosen, self.label, truncated, len(chosen)
 
 
+class Prebuilt(Condition):
+    """A condition whose prompts are built ahead of time by another module (``memstudy.icl``) and
+    scored with ``runner --from-prompts``. It exists so the runner accepts the name."""
+
+    def __init__(self, name: str):
+        self.name = name
+
+    def build(self, ctx, adm, n, budget, variant):
+        raise RuntimeError(f"{self.name} prompts are prebuilt; run the scorer with --from-prompts")
+
+
+ICL_CONDITIONS = ("icl_similar_k4", "icl_flipped_k4", "icl_nolabel_k4", "icl_random_k4", "icl_randflip_k4",
+                  # memory mode (memstudy.icl --memory): targets and reference cases carry saved memory
+                  "iclm_similar_k4", "iclm_flipped_k4", "iclm_nolabel_k4", "iclm_random_k4", "iclm_randflip_k4")
+
 CONDITIONS: dict[str, Condition] = {
     c.name: c for c in (
         NoMemory(),
@@ -477,6 +492,7 @@ CONDITIONS: dict[str, Condition] = {
         SavedMemory("mem0"),
         SavedMemory("letta"),
         SavedMemory("cognee"),
+        *(Prebuilt(n) for n in ICL_CONDITIONS),
     )
 }
 
